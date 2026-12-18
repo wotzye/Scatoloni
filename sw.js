@@ -1,7 +1,7 @@
 // Cambia la versione quando aggiorni il gioco, così l'iPhone scarica i file nuovi
-const CACHE = "scatoloni-v19";
+const CACHE = "boxtopia-v21";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
-  "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+  "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

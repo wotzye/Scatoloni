@@ -1,17 +1,18 @@
 {
-  "name": "Scatoloni",
-  "short_name": "Scatoloni",
-  "description": "Un gioco tranquillo sul disfare traslochi.",
+  "id": "./",
+  "name": "Boxtopia",
+  "short_name": "Boxtopia",
+  "description": "A cozy unpacking game: open the boxes and make every room feel like home, across six themed worlds.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#1c1820",
-  "theme_color": "#1c1820",
-  "lang": "it",
+  "background_color": "#f3dcff",
+  "theme_color": "#f3dcff",
+  "categories": ["games", "puzzle", "casual"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

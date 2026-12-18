@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Scatoloni">
-<meta name="theme-color" content="#2a2233">
+<meta name="apple-mobile-web-app-title" content="Boxtopia">
+<meta name="theme-color" content="#f3dcff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Scatoloni</title>
+<title>Boxtopia</title>
 <style>
 :root{--ink:#4a2c5e;--paper:#fffaf5;--accent:#ff6f91;--accent2:#ff9671}
 *{box-sizing:border-box}
@@ -119,6 +119,74 @@ button.primary{background:linear-gradient(180deg,#ff8fab,#ff5d8f);color:#fff;tex
 .worlds .wi{font-size:20px!important}.worlds b{font-size:15px!important}
 .worlds small:not(.wp){font-size:11px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .worlds .wp{font-size:11.5px!important}
+
+/* --- Boxtopia: rifiniture UI --- */
+.overlay{animation:ovIn .25s ease-out}
+@keyframes ovIn{from{opacity:0}}
+.overlay:not(.side) .card{animation:cardIn .42s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardIn{from{transform:translateY(24px) scale(.88);opacity:0}}
+.overlay.side .card{animation:sideIn .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes sideIn{from{transform:translateX(-30px);opacity:0}}
+button{transition:transform .12s ease,filter .12s}
+button:active{transform:scale(.94) translateY(1px)}
+button.primary:hover{filter:brightness(1.05)}
+#toast{transition:opacity .3s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.stars{display:flex;justify-content:center;gap:6px}
+.stars i{font-style:normal;display:inline-block;animation:starIn .55s cubic-bezier(.2,1.8,.4,1) both;font-size:40px;line-height:1}
+.stars i.off{color:#e3d6ee;text-shadow:0 2px 0 #b9a6c9}
+.stars i:nth-child(2){animation-delay:.25s}.stars i:nth-child(3){animation-delay:.5s}
+@keyframes starIn{0%{transform:scale(0) rotate(-120deg);opacity:0}70%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1)}}
+.harm div{animation:hIn .4s ease-out both}.harm div:nth-child(2){animation-delay:.08s}.harm div:nth-child(3){animation-delay:.16s}.harm div:nth-child(4){animation-delay:.24s}.harm div:nth-child(5){animation-delay:.32s}
+@keyframes hIn{from{opacity:0;transform:translateX(-10px)}}
+.worlds button{position:relative;overflow:hidden;color:#3b2a50}
+.worlds button .wi{display:inline-block;animation:wfloat 3s ease-in-out infinite}
+.worlds button:nth-child(2) .wi{animation-delay:-.5s}.worlds button:nth-child(3) .wi{animation-delay:-1s}.worlds button:nth-child(4) .wi{animation-delay:-1.5s}.worlds button:nth-child(5) .wi{animation-delay:-2s}.worlds button:nth-child(6) .wi{animation-delay:-2.5s}
+@keyframes wfloat{50%{transform:translateY(-4px) rotate(-6deg)}}
+.worlds button[data-w=casa]{background:linear-gradient(160deg,#fff4e6,#ffd9e6)!important}
+.worlds button[data-w=ospedale]{background:linear-gradient(160deg,#eafff8,#cdeffd)!important}
+.worlds button[data-w=horror]{background:linear-gradient(160deg,#4a3866,#2b2040)!important;color:#f3e8ff}
+.worlds button[data-w=horror] small{color:#cbb8e6!important}
+.worlds button[data-w=spazio]{background:linear-gradient(160deg,#3d4aa8,#22265e)!important;color:#e8f1ff}
+.worlds button[data-w=spazio] small{color:#bcc8f5!important}
+.worlds button[data-w=castello]{background:linear-gradient(160deg,#fff3d6,#f3d9ff)!important}
+.worlds button[data-w=pasticceria]{background:linear-gradient(160deg,#fff0f6,#ffd6e8)!important}
+.worlds button .wp{color:#ff5d8f!important}
+/* schermata titolo */
+.overlay.title{background:radial-gradient(circle at 50% 35%,#ffe9f3 0%,#e9dcff 45%,#bfd8ff 100%);overflow:hidden}
+.overlay.title .card{background:transparent;border:none;box-shadow:none;animation:none;max-width:min(640px,96%);position:relative;z-index:2;padding:10px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:6px}
+.logo svg{width:92px;height:92px;animation:boxbob 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(74,44,94,.18))}
+@keyframes boxbob{50%{transform:translateY(-7px) rotate(-3deg)}}
+.logo h1{margin:0;font-size:64px;line-height:1;font-weight:900;letter-spacing:1px;display:flex}
+.logo h1 span{display:inline-block;-webkit-text-stroke:3px #4a2c5e;paint-order:stroke fill;text-shadow:0 5px 0 #4a2c5e;animation:lIn .6s cubic-bezier(.2,1.8,.4,1) both,lbob 3s ease-in-out infinite}
+@keyframes lIn{from{transform:translateY(-60px) scale(.4);opacity:0}}
+@keyframes lbob{50%{transform:translateY(-3px)}}
+.tag{font-size:17px;font-weight:800;color:#6b4a8a;margin:6px 0 4px}
+.wl{font-size:14px;color:#7a5f95;margin:0 0 12px}
+.overlay.title button{margin:5px!important}
+.overlay.title button.primary{font-size:19px;padding:12px 34px}
+.langchip{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3;font-size:14px;padding:6px 12px}
+.fbox{position:absolute;width:46px;height:46px;opacity:.3;animation:fdrift linear infinite;z-index:1}
+@keyframes fdrift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(260deg)}}
+@media (max-height:520px){.logo svg{width:62px;height:62px}.logo h1{font-size:46px}.tag{font-size:15px;margin:2px 0}.wl{margin:0 0 6px;font-size:12.5px}.stars i{font-size:30px}}
+
+/* --- negozio --- */
+#hud #shopB{display:none}
+#hintB{position:relative}
+#hintB .hb{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#ff5d8f;color:#fff;font-size:11px;font-weight:900;line-height:18px;padding:0 4px;border:2px solid var(--ink)}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px;text-align:left}
+.shopi{display:flex;align-items:center;gap:8px;border-radius:18px!important;padding:8px 10px!important;position:relative;background:linear-gradient(160deg,#fff,#fff0f7)!important}
+.shopi{text-align:left}.shopi .si{font-size:24px}.shopi .st{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}.shopi .st b{font-size:14.5px}.shopi .st small{font-size:11.5px;font-weight:600;color:#7a6a80;line-height:1.25}
+.shopi .sp2{background:linear-gradient(180deg,#ff8fab,#ff5d8f);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;white-space:nowrap;border:2px solid var(--ink)}
+.shopi.own{opacity:.6}.shopi.own .sp2{background:#90be6d}
+.shopi.focus{outline:3px solid #ffc75f;outline-offset:2px}
+.shopi .deal{position:absolute;top:-9px;left:12px;font-style:normal;font-size:10.5px;background:#ffc75f;border:2px solid var(--ink);border-radius:999px;padding:0 7px;font-weight:900}
+.shopi[data-sku=worlds_all]{grid-column:1/-1;background:linear-gradient(120deg,#fff4d6,#ffe0ef,#e6dcff)!important}
+.testb{background:#fff3c4;border-radius:10px;padding:4px 10px;display:inline-block}
+.worlds button.locked{filter:saturate(.55)}
+.worlds button.locked .wp{color:#fff!important;background:#ff5d8f;border-radius:999px;padding:1px 8px;margin-top:3px;align-self:flex-start;border:2px solid #4a2c5e}
+.prem{display:flex;align-items:center;gap:8px;justify-content:space-between;background:linear-gradient(120deg,#fff4d6,#ffe0ef);border-radius:14px;padding:6px 10px;font-size:13px;font-weight:800}
+@media (max-height:520px){.shop{gap:6px;margin:4px 0 8px}.shopi{padding:5px 8px!important}.shopi .si{font-size:20px}}
 </style>
 </head>
 <body>
@@ -129,6 +197,7 @@ button.primary{background:linear-gradient(180deg,#ff8fab,#ff5d8f);color:#fff;tex
     <span class="pill" id="count"></span><span class="pill" id="puz"></span><span class="pill" id="cmb"></span><span class="pill" id="harm"></span><span class="pill" id="timer"></span><span class="pill" id="errs"></span>
     <span class="sp"></span>
     <button id="hintB" title="Suggerimento">💡</button>
+    <button id="shopB" title="Negozio">🛒</button>
     <button id="roomsB" title="Stanze">🏠</button>
     <button id="lookB" title="Arreda la stanza">🎨</button>
     <button id="musicB" title="Musica">🎵</button>
@@ -142,6 +211,1073 @@ button.primary{background:linear-gradient(180deg,#ff8fab,#ff5d8f);color:#fff;tex
 </div></div>
 <script>
 "use strict";
+// ================= Lingua / Language =================
+const GAME="Boxtopia";
+let LANG=(()=>{try{const s=localStorage.getItem("boxtopia-lang");if(s==="it"||s==="en")return s}catch(e){}return /^it\b/i.test(navigator.language||"")?"it":"en"})();
+const EN={};
+function tr(s){return LANG==="en"&&typeof s==="string"&&EN[s]!=null?EN[s]:s}
+function L(it,en){return LANG==="en"?en:it}
+function setLang(l){try{localStorage.setItem("boxtopia-lang",l)}catch(e){}location.reload()}
+function i18nData(){
+  if(LANG!=="en")return;
+  const t=(o,f)=>{if(o&&typeof o[f]==="string")o[f]=tr(o[f])};
+  for(const k in COMBOS)COMBOS[k].forEach(c=>{t(c,"an");t(c,"bn");t(c,"rn")});
+  for(const k in CATALOG)t(CATALOG[k],"n");for(const w in WORLDCAT)for(const k in WORLDCAT[w])t(WORLDCAT[w][k],"n");
+  HOUSES.forEach(h=>{t(h,"name");t(h,"story")});
+  const lk=o=>{(o.fp||[]).forEach(x=>x[1]=tr(x[1]));(o.wp||[]).forEach(x=>x[1]=tr(x[1]));t(o,"curL")};lk(LOOK);for(const w in LOOKW)lk(LOOKW[w]);
+  for(const k in PUZZLES){const P=PUZZLES[k];for(const c in(P.clues||{}))P.clues[c]=tr(P.clues[c]);
+    (P.list||[]).forEach(q=>{["desc","done","hint","needPlace","title"].forEach(f=>t(q,f));if(q.options)q.options=q.options.map(tr);if(typeof q.answer==="string")q.answer=tr(q.answer)})}
+  ROOMS.forEach(r=>{t(r,"name");(r.items||[]).forEach(i=>{if(typeof i[1]==="string")i[1]=tr(i[1])})});
+  THEMES.forEach(th=>t(th,"t"));
+  for(const w in WORLDS){t(WORLDS[w],"n");t(WORLDS[w],"d");t(WORLDS[w],"end")}
+}
+function i18nDOM(){
+  document.documentElement.lang=LANG;document.title=GAME;
+  if(LANG!=="en")return;
+  const T={shopB:"Shop",hintB:"Hint",roomsB:"Rooms",lookB:"Decorate the room",musicB:"Music",setB:"Settings",nextB:"Next room",restartB:"Restart the room",fsB:"Full screen",zIn:"Zoom in",zOut:"Zoom out",zFit:"Fit view"};
+  for(const id in T){const e=document.getElementById(id);if(e)e.title=T[id]}
+  const nb=document.getElementById("nextB");if(nb)nb.textContent="Next ▶";
+  const r=document.querySelector("#rotate p");if(r)r.innerHTML="Turn your phone sideways<br>for a better experience.";
+  const rb=document.querySelector("#rotate button");if(rb)rb.textContent="Play in portrait";
+}
+// ================= English strings (generated) =================
+Object.assign(EN,{
+"Base della lampada": "Lamp base",
+"Paralume": "Lampshade",
+"Lampada senza lampadina": "Lamp without a bulb",
+"Lampadina": "Light bulb",
+"Corpo del robot": "Robot body",
+"Testa del robot": "Robot head",
+"Cassa della chitarra": "Guitar body",
+"Manico della chitarra": "Guitar neck",
+"Phon senza beccuccio": "Hair dryer without nozzle",
+"Beccuccio del phon": "Hair dryer nozzle",
+"Flacone": "Bottle",
+"Tappo dosatore": "Dosing cap",
+"Base della moka": "Moka pot base",
+"Caffè macinato": "Ground coffee",
+"Moka col caffè": "Moka pot with coffee",
+"Parte alta della moka": "Moka pot top",
+"Moka": "Moka pot",
+"Teiera senza coperchio": "Teapot without lid",
+"Coperchio della teiera": "Teapot lid",
+"Cornice vuota": "Empty frame",
+"Fotografia": "Photograph",
+"Base dell'abat-jour": "Bedside lamp base",
+"Cactus senza vaso": "Cactus without a pot",
+"Vasetto": "Little pot",
+"Schermo della TV": "TV screen",
+"Piede della TV": "TV stand",
+"Asta della lampada": "Lamp pole",
+"Paralume grande": "Big lampshade",
+"Macchina del caffè senza caraffa": "Coffee maker without carafe",
+"Caraffa": "Carafe",
+"Vaso vuoto": "Empty vase",
+"Mazzo di fiori": "Bunch of flowers",
+"Cornice dello specchio": "Mirror frame",
+"Vetro dello specchio": "Mirror glass",
+"Abat-jour senza lampadina": "Bedside lamp without a bulb",
+"Schermo del monitor": "Monitor screen",
+"Base del monitor": "Monitor stand",
+"Asta della giostrina": "Mobile pole",
+"Stelline appese": "Hanging stars",
+"Giostrina": "Baby mobile",
+"Scatola del carillon": "Music box case",
+"Ballerina": "Ballerina",
+"Trapano senza punta": "Drill without a bit",
+"Punta del trapano": "Drill bit",
+"Telaio della bici": "Bike frame",
+"Ruote della bici": "Bike wheels",
+"Vecchia fotografia": "Old photograph",
+"Sedile della carrozzina": "Wheelchair seat",
+"Ruote della carrozzina": "Wheelchair wheels",
+"Tubo dello stetoscopio": "Stethoscope tube",
+"Campana dello stetoscopio": "Stethoscope chest piece",
+"Asta della flebo": "IV pole",
+"Sacca della flebo": "IV bag",
+"Bombola senza valvola": "Tank without a valve",
+"Valvola": "Valve",
+"Candelabro vuoto": "Empty candelabra",
+"Candele": "Candles",
+"Base del grammofono": "Gramophone base",
+"Tromba del grammofono": "Gramophone horn",
+"Coperchio": "Lid",
+"Tuta senza casco": "Suit without a helmet",
+"Casco": "Helmet",
+"Base del microscopio": "Microscope base",
+"Oculare": "Eyepiece",
+"Ambulanza senza ruote": "Ambulance without wheels",
+"Ruote dell'ambulanza": "Ambulance wheels",
+"Stampella sinistra": "Left crutch",
+"Stampella destra": "Right crutch",
+"Violino senza archetto": "Violin without a bow",
+"Archetto": "Bow",
+"Bobina spenta": "Coil (off)",
+"Sfera della bobina": "Coil sphere",
+"Drone senza eliche": "Drone without propellers",
+"Eliche": "Propellers",
+"Scanner senza lente": "Scanner without a lens",
+"Lente dello scanner": "Scanner lens",
+"Treppiede": "Tripod",
+"Tubo del telescopio": "Telescope tube",
+"Corona senza gemma": "Crown without a gem",
+"Rubino": "Ruby",
+"Cesto vuoto": "Empty basket",
+"Mele": "Apples",
+"Bacchetta spenta": "Wand (off)",
+"Stellina magica": "Magic star",
+"Arpa senza corde": "Harp without strings",
+"Corde d'oro": "Golden strings",
+"Sella senza staffe": "Saddle without stirrups",
+"Staffe": "Stirrups",
+"Base della torta": "Cake base",
+"Piano alto con le fragole": "Top tier with strawberries",
+"Impastatrice senza ciotola": "Mixer without a bowl",
+"Ciotola dell'impastatrice": "Mixer bowl",
+"Vasca del cioccolato": "Chocolate basin",
+"Torretta della fontana": "Fountain tower",
+"Libreria": "Bookcase",
+"Mensola a muro": "Wall shelf",
+"Poltrona": "Armchair",
+"Tavolino": "Side table",
+"Comodino": "Nightstand",
+"Cassettiera": "Chest of drawers",
+"Tavolo": "Table",
+"Mobile basso": "Low cabinet",
+"Carrello": "Trolley",
+"Armadietto": "Cabinet",
+"Baule": "Trunk",
+"Tavolino da candele": "Candle table",
+"Capsula portaoggetti": "Storage capsule",
+"Cassapanca": "Chest",
+"Panca": "Bench",
+"Tavolo da banchetto": "Banquet table",
+"Sedia regale": "Royal chair",
+"Tavolino dei dolci": "Sweets table",
+"Scaffale rosa": "Pink shelf",
+"Casa dei miei": "My parents' house",
+"Undici anni. I miei hanno cambiato casa e, per la prima volta, ho una stanza tutta per me.": "Eleven years old. My parents moved, and for the first time I have a room all to myself.",
+"Lo studentato": "The dorm",
+"Si parte per l'università. Una camera piccola e un bagno da dividere con tre coinquilini.": "Off to university. A tiny room and a bathroom shared with three roommates.",
+"Il primo appartamento": "My first apartment",
+"Primo stipendio, primo affitto. Finalmente nessuno mi dice dove mettere le cose.": "First paycheck, first rent. Finally nobody tells me where to put things.",
+"Casa nostra": "Our home",
+"Adesso gli scatoloni sono di due persone. Per qualche oggetto bisognerà trovare un compromesso.": "Now the boxes belong to two people. Some things will need a compromise.",
+"Una stanza in più": "One more room",
+"Questa volta la stanza da sistemare non è per me.": "This time the room to set up isn't for me.",
+"La casa al mare": "The beach house",
+"Due bambini, tanta sabbia nelle scarpe e il mare dalla finestra. Si ricomincia, con più scatoloni che mai.": "Two kids, lots of sand in our shoes and the sea outside the window. Starting over, with more boxes than ever.",
+"La casa col giardino": "The house with a garden",
+"I ragazzi crescono e serve spazio: un ingresso vero, una lavanderia, un garage e una serra piena di luce.": "The kids are growing and we need space: a real hallway, a laundry room, a garage and a greenhouse full of light.",
+"Di nuovo a casa": "Home again",
+"La casa dei miei adesso è nostra. In soffitta ci sono scatoloni che non apro da trent'anni.": "My parents' house is ours now. In the attic there are boxes I haven't opened in thirty years.",
+"Ospedale San Giorgio": "St. George Hospital",
+"Il reparto apre lunedì e niente è al suo posto. Qui conta l'ordine: ogni farmaco ha il suo colore, ogni strumento il suo carrello.": "The ward opens on Monday and nothing is in place. Order matters here: every medicine has its color, every instrument its trolley.",
+"Villa Corvi": "Crowe Manor",
+"Nessuno vive qui da cent'anni, eppure qualcuno continua a spostare le cose. Gli oggetti maledetti si calmano solo nel loro posto: trovalo, con la torcia in mano.": "Nobody has lived here for a hundred years, yet someone keeps moving things around. Cursed objects only calm down in their place: find it, torch in hand.",
+"La Stella Polare": "The North Star",
+"La nave parte domani per il lungo viaggio. Qui non c'è gravità: quello che lasci in giro fluttua. Aggancia ogni cosa al suo posto prima del decollo.": "The ship leaves tomorrow on a long journey. There's no gravity here: whatever you leave lying around floats away. Lock everything in place before takeoff.",
+"Il castello di Rosaspina": "Briar Rose Castle",
+"Il re torna domani dal viaggio e il castello è sottosopra. Corone, pozioni, selle: ogni cosa al suo posto, come nelle fiabe.": "The king returns from his journey tomorrow and the castle is upside down. Crowns, potions, saddles: everything in its place, just like in fairy tales.",
+"La pasticceria Zucchero": "Sugar Bakery",
+"Domani si inaugura la pasticceria più dolce della città. Torte in vetrina, forno caldo, tè pronto: manca solo sistemare tutto!": "Tomorrow the sweetest bakery in town opens. Cakes in the window, a hot oven, tea ready: all that's left is to set everything up!",
+"Otto case, ventidue stanze, un'infinità di scatoloni.<br>L'orsetto è tornato nella stanza da cui era partito, e la mappa è di nuovo appesa al suo posto.": "Eight houses, twenty-two rooms, a never-ending pile of boxes.<br>The teddy bear is back in the room where it all began, and the map hangs in its place again.",
+"Parquet": "Parquet",
+"Piastrelle": "Tiles",
+"Scacchi": "Checkerboard",
+"Moquette": "Carpet",
+"Liscia": "Plain",
+"Righe": "Stripes",
+"Pois": "Polka dots",
+"Quadretti": "Checks",
+"Linoleum": "Linoleum",
+"Crocette": "Crosses",
+"Tende": "Curtains",
+"Lastre": "Flagstones",
+"Damascato": "Damask",
+"Pietra": "Stone",
+"Tendaggi": "Drapes",
+"Piastre": "Plates",
+"Pannelli": "Panels",
+"Esagoni": "Hexagons",
+"Griglia": "Grate",
+"Legno": "Wood",
+"Tappeto": "Rug",
+"Gigli": "Lilies",
+"Tendaggi di velluto": "Velvet drapes",
+"Caramella": "Candy",
+"Cuori": "Hearts",
+"Nel tuo disegno ci sono quattro palloncini. Da sinistra: rosso, giallo, verde e blu.": "In your drawing there are four balloons. From the left: red, yellow, green and blue.",
+"Sulla parete c'è una fila di lucine spente. Avvita le lampadine colorate nell'ordine giusto.": "On the wall there's a row of unlit fairy lights. Screw in the colored bulbs in the right order.",
+"Le lucine si accendono!": "The fairy lights turn on!",
+"Guarda bene il disegno appeso: i colori hanno un ordine.": "Look closely at the drawing on the wall: the colors are in order.",
+"Le lucine": "The fairy lights",
+"Sotto la radio c'è un post-it del coinquilino: «FRIGO: 4 2 7. Non toccare il mio yogurt!»": "Under the radio there's a roommate's sticky note: «FRIDGE: 4 2 7. Don't touch my yogurt!»",
+"Il coinquilino ha messo un lucchetto al frigo! Serve una combinazione di 3 cifre.": "Your roommate put a padlock on the fridge! You need a 3-digit code.",
+"Click! Il lucchetto del frigo si apre.": "Click! The fridge padlock opens.",
+"Il coinquilino lascia post-it ovunque. Tocca gli oggetti per guardarli da vicino.": "Your roommate leaves sticky notes everywhere. Tap objects to look at them closely.",
+"Il frigo del coinquilino": "The roommate's fridge",
+"Sull'etichetta dello shampoo c'è disegnata una X: i quattro angoli e il centro.": "On the shampoo label there's an X: the four corners and the center.",
+"Sopra il water c'è un riquadro di 9 piastrelle che si girano. Forma il disegno giusto.": "Above the toilet there's a panel of 9 tiles that flip. Make the right pattern.",
+"Le piastrelle brillano!": "The tiles sparkle!",
+"Qualche flacone ha un disegno sull'etichetta.": "Some bottles have a drawing on the label.",
+"Le piastrelle magiche": "The magic tiles",
+"Torta della nonna: «Infornare alle 4 e mezza in punto».": "Grandma's cake: «Into the oven at half past 4 sharp».",
+"Regola l'orologio sull'ora giusta.": "Set the clock to the right time.",
+"Din don! È l'ora della torta.": "Ding dong! Cake time.",
+"Il ricettario dice a che ora infornare.": "The recipe book says when to bake.",
+"Prima appendi l'orologio al muro.": "First hang the clock on the wall.",
+"L'ora della torta": "Cake time",
+"Dietro la foto c'è scritto: «Il giorno in cui ci siamo conosciuti: 12/09».": "On the back of the photo: «The day we met: 12/09».",
+"Il portagioie ha una serratura a 4 cifre.": "The jewelry box has a 4-digit lock.",
+"Dentro c'è un anello! Trovagli un posto.": "There's a ring inside! Find it a place.",
+"Le date importanti si scrivono dietro le foto.": "Important dates are written on the back of photos.",
+"Prima metti il portagioie al suo posto.": "First put the jewelry box in its place.",
+"Il portagioie": "The jewelry box",
+"L'etichetta degli asciugamani dice: «Lavare a 60°».": "The towel label says: «Wash at 60°».",
+"Gira la manopola sulla temperatura giusta per il bucato.": "Turn the dial to the right temperature for the laundry.",
+"La lavatrice parte: brum brum!": "The washing machine starts: vroom vroom!",
+"Le etichette dicono sempre come lavare.": "Labels always tell you how to wash.",
+"La lavatrice": "The washing machine",
+"Sulla guida TV c'è un programma cerchiato: «Il nostro film preferito – canale 512».": "There's a show circled in the TV guide: «Our favorite movie – channel 512».",
+"Accendi la TV sul canale del vostro film preferito.": "Turn on the TV on your favorite movie's channel.",
+"Parte il film! Serata perfetta.": "The movie starts! Perfect evening.",
+"Sfoglia le riviste.": "Leaf through the magazines.",
+"Prima sistema la TV sul mobile.": "First put the TV on the cabinet.",
+"Il canale giusto": "The right channel",
+"Nella fruttiera, da sinistra: una mela rossa, una pera verde, un'arancia e un limone giallo.": "In the fruit bowl, from the left: a red apple, a green pear, an orange and a yellow lemon.",
+"Sopra la finestra c'è una ghirlanda di lucine. Mettile nell'ordine giusto.": "Above the window there's a string of fairy lights. Put them in the right order.",
+"La cucina si illumina!": "The kitchen lights up!",
+"Guarda cosa c'è nella fruttiera.": "Look at what's in the fruit bowl.",
+"Le lucine della cucina": "The kitchen lights",
+"Dietro la foto del matrimonio: «20·06·2019».": "On the back of the wedding photo: «20·06·2019».",
+"L'armadio è chiuso da un lucchetto a 4 cifre.": "The wardrobe is locked with a 4-digit padlock.",
+"Click! L'armadio si apre.": "Click! The wardrobe opens.",
+"Che giorno vi siete sposati? Guarda dietro le foto.": "What day did you get married? Look on the back of the photos.",
+"Il lucchetto dell'armadio": "The wardrobe padlock",
+"Laurea in Ingegneria, anno 2014.": "Engineering degree, class of 2014.",
+"Il computer chiede un PIN di 4 cifre.": "The computer asks for a 4-digit PIN.",
+"Accesso consentito!": "Access granted!",
+"Che anno c'è sul diploma?": "What year is on the diploma?",
+"Prima metti il monitor sulla scrivania.": "First put the monitor on the desk.",
+"La password del computer": "The computer password",
+"Sull'ultima pagina delle favole c'è la ninna nanna: Mi – Sol – Mi – Do.": "On the last page of the fairy tales there's the lullaby: Mi – Sol – Mi – Do.",
+"Suona la ninna nanna giusta sul carillon.": "Play the right lullaby on the music box.",
+"Il carillon suona e il bimbo si addormenta.": "The music box plays and the baby falls asleep.",
+"Le favole finiscono sempre con una canzone.": "Fairy tales always end with a song.",
+"Prima sistema il carillon.": "First set up the music box.",
+"Il carillon": "The music box",
+"Nella foto della spiaggia ci sono quattro ombrelloni. Da sinistra: rosso, blu, giallo e verde.": "In the beach photo there are four umbrellas. From the left: red, blue, yellow and green.",
+"Sopra il tavolo c'è una ghirlanda di lucine spente. Avvita le lampadine nell'ordine giusto.": "Above the table there's a string of unlit fairy lights. Screw in the bulbs in the right order.",
+"Il soggiorno si illumina!": "The living room lights up!",
+"Guarda la foto della spiaggia: i colori hanno un ordine.": "Look at the beach photo: the colors are in order.",
+"Le lucine del soggiorno": "The living room lights",
+"Sulla scatola dei pastelli i fratelli hanno disegnato un grande segno +.": "On the crayon box the siblings drew a big + sign.",
+"Sulla parete c'è un riquadro di 9 piastrelle che si girano. Forma il simbolo segreto.": "On the wall there's a panel of 9 tiles that flip. Make the secret symbol.",
+"Le piastrelle brillano: club segreto aperto!": "The tiles sparkle: secret club open!",
+"I bambini lasciano simboli segreti sulle loro cose.": "Kids leave secret symbols on their things.",
+"Il segreto dei fratelli": "The siblings' secret",
+"Sul segnalibro: «Tramonto stasera alle 7:45. Non perderlo!»": "On the bookmark: «Sunset tonight at 7:45. Don't miss it!»",
+"Regola l'orologio del terrazzo sull'ora del tramonto.": "Set the terrace clock to sunset time.",
+"Il sole tocca il mare. Che spettacolo!": "The sun touches the sea. What a sight!",
+"Qualcuno ha lasciato un segnalibro in un libro.": "Someone left a bookmark in a book.",
+"L'ora del tramonto": "Sunset time",
+"Sul portachiavi c'è un'etichetta: «Scarpiera: 3 - 1 - 8».": "There's a tag on the key ring: «Shoe cabinet: 3 - 1 - 8».",
+"La scarpiera ha un lucchetto a 3 cifre.": "The shoe cabinet has a 3-digit padlock.",
+"Click! La scarpiera si apre.": "Click! The shoe cabinet opens.",
+"Le chiavi hanno sempre un'etichetta.": "Keys always have a tag.",
+"La scarpiera": "The shoe cabinet",
+"Sul flacone: «Per i capi delicati, lava a 30°».": "On the bottle: «For delicates, wash at 30°».",
+"Ci sono solo capi delicati: gira la manopola sulla temperatura giusta.": "There are only delicates: turn the dial to the right temperature.",
+"La lavatrice parte, piano piano.": "The washing machine starts, nice and gentle.",
+"Leggi l'etichetta del detersivo.": "Read the detergent label.",
+"Dentro il casco c'è un'etichetta: «Combinazione della cassetta: 7 3 5 1».": "Inside the helmet there's a label: «Box combination: 7 3 5 1».",
+"La cassetta ha una serratura a 4 cifre.": "The box has a 4-digit lock.",
+"Si apre! Dentro c'è tutto quello che serve.": "It opens! Everything you need is inside.",
+"Chi va in bici scrive i numeri importanti nel casco.": "Cyclists write important numbers inside their helmet.",
+"Prima metti la cassetta degli attrezzi al suo posto.": "First put the toolbox in its place.",
+"La cassetta degli attrezzi": "The toolbox",
+"Sulle bustine dei semi, in ordine di semina: viola, giallo, rosso e verde.": "On the seed packets, in sowing order: purple, yellow, red and green.",
+"Lungo la parete c'è una ghirlanda di lucine. Mettile nell'ordine giusto.": "Along the wall there's a string of fairy lights. Put them in the right order.",
+"La serra brilla come una lanterna!": "The greenhouse glows like a lantern!",
+"Le bustine dei semi hanno un ordine di semina.": "The seed packets have a sowing order.",
+"Le lucine della serra": "The greenhouse lights",
+"Sulla copertina dell'album: «Estate 1997 – la combinazione dell'armadio è l'anno di questa estate».": "On the album cover: «Summer 1997 – the wardrobe code is the year of this summer».",
+"Il vecchio armadio è chiuso con un lucchetto a 4 cifre.": "The old wardrobe is locked with a 4-digit padlock.",
+"Click! L'armadio si apre, con un profumo di naftalina.": "Click! The wardrobe opens, smelling of mothballs.",
+"Gli album di foto hanno sempre una data.": "Photo albums always have a date.",
+"Il vecchio armadio": "The old wardrobe",
+"Biscotti della nonna: «Sfornare alle 8 e un quarto, non un minuto di più».": "Grandma's cookies: «Take out of the oven at quarter past 8, not a minute later».",
+"Regola l'orologio sull'ora giusta per sfornare.": "Set the clock to the right time to take out the cookies.",
+"Profumo di biscotti in tutta la casa!": "The whole house smells of cookies!",
+"Il ricettario della nonna dice tutto.": "Grandma's recipe book says it all.",
+"I biscotti della nonna": "Grandma's cookies",
+"Sulla coppa: «Torneo di scacchi – primo premio, 1989».": "On the trophy: «Chess tournament – first prize, 1989».",
+"Accesso consentito! Sullo schermo c'è una foto di famiglia.": "Access granted! There's a family photo on the screen.",
+"Papà usava sempre l'anno della sua vittoria più bella.": "Dad always used the year of his greatest win.",
+"Il computer di papà": "Dad's computer",
+"Sull'ultima pagina delle favole, la ninna nanna che cantava la nonna: Do – Mi – Sol – Mi.": "On the last page of the fairy tales, the lullaby grandma used to sing: Do – Mi – Sol – Mi.",
+"Suona la ninna nanna di famiglia sul carillon.": "Play the family lullaby on the music box.",
+"Il carillon suona e la nipotina si addormenta.": "The music box plays and the little granddaughter falls asleep.",
+"Sulla prima pagina del registro: «L'accettazione apre alle 8:30».": "On the first page of the register: «Admissions open at 8:30».",
+"Regola l'orologio sull'ora di apertura dell'ospedale.": "Set the clock to the hospital's opening time.",
+"Si aprono le porte: i primi pazienti entrano.": "The doors open: the first patients come in.",
+"Il registro dice quando si apre.": "The register says when it opens.",
+"Orario di apertura": "Opening time",
+"Sulla lastra c'è un post-it: «Armadietto farmaci: 4 2 1».": "There's a sticky note on the X-ray: «Medicine cabinet: 4 2 1».",
+"L'armadietto è chiuso con un lucchetto a 3 cifre.": "The cabinet is locked with a 3-digit padlock.",
+"Click! L'armadietto si apre.": "Click! The cabinet opens.",
+"I medici lasciano post-it ovunque, anche sulle lastre.": "Doctors leave sticky notes everywhere, even on X-rays.",
+"L'armadietto dei farmaci": "The medicine cabinet",
+"Sul retro della ricetta: «Insegna della farmacia: verde, giallo, verde, giallo».": "On the back of the prescription: «Pharmacy sign: green, yellow, green, yellow».",
+"L'insegna luminosa è spenta: rimetti le luci nell'ordine giusto.": "The neon sign is off: put the lights back in the right order.",
+"L'insegna si accende: farmacia aperta!": "The sign lights up: pharmacy open!",
+"Guarda il retro della ricetta.": "Look at the back of the prescription.",
+"L'insegna della farmacia": "The pharmacy sign",
+"Sulla cartella: «Flebo: 20 gocce al minuto».": "On the chart: «IV: 20 drops per minute».",
+"Imposta la pompa sulla velocità giusta.": "Set the pump to the right speed.",
+"La flebo scende piano piano. Il paziente sorride.": "The IV drips slowly. The patient smiles.",
+"La cartella clinica dice tutto.": "The medical chart says it all.",
+"La pompa della flebo": "The IV pump",
+"Sul camice è ricamata una grande H, come ospedale.": "A big H, for hospital, is embroidered on the scrubs.",
+"Il pannello della sala ha 9 piastrelle: forma il simbolo giusto per accendere le luci.": "The room's panel has 9 tiles: make the right symbol to turn on the lights.",
+"Luci accese: la sala è pronta.": "Lights on: the room is ready.",
+"Guarda cosa è ricamato sui camici.": "Look at what's embroidered on the scrubs.",
+"Il pannello sterile": "The sterile panel",
+"Nel diario, scritto in rosso: «La villa si sveglia solo a mezzanotte».": "In the diary, written in red: «The manor wakes up only at midnight».",
+"Il pendolo è fermo. Portalo all'ora in cui la villa si sveglia.": "The pendulum clock has stopped. Set it to the hour the manor wakes up.",
+"DONG… DONG… Il pendolo batte la mezzanotte.": "DONG… DONG… The pendulum strikes midnight.",
+"Il diario sa quando la villa si sveglia.": "The diary knows when the manor wakes up.",
+"Prima appendi il pendolo al muro.": "First hang the pendulum clock on the wall.",
+"Il pendolo": "The pendulum clock",
+"Sull'etichetta del disco, a matita: Mi – Re – Do – Re – Mi.": "On the record label, in pencil: Mi – Re – Do – Re – Mi.",
+"Suona la melodia giusta per far tacere i sussurri.": "Play the right melody to silence the whispers.",
+"La melodia riempie la stanza. I sussurri tacciono.": "The melody fills the room. The whispers fall silent.",
+"I dischi hanno sempre un'etichetta.": "Records always have a label.",
+"Prima sistema il grammofono.": "First set up the gramophone.",
+"Il grammofono": "The gramophone",
+"Sull'etichetta del barattolo: «Ricetta n. 9 1 3 – conservare in dispensa».": "On the jar label: «Recipe no. 9 1 3 – keep in the pantry».",
+"La dispensa è chiusa da un lucchetto arrugginito a 3 cifre.": "The pantry is locked with a rusty 3-digit padlock.",
+"Cigolando, la dispensa si apre.": "Creaking, the pantry opens.",
+"Leggi le etichette dei barattoli.": "Read the jar labels.",
+"La dispensa": "The pantry",
+"Sul disegno, la bambina ha scritto: «Il mio compleanno: 0 3 1 1».": "On the drawing, the little girl wrote: «My birthday: 0 3 1 1».",
+"L'armadio ha un lucchetto a 4 cifre.": "The wardrobe has a 4-digit padlock.",
+"L'armadio si apre da solo… con un sospiro.": "The wardrobe opens by itself… with a sigh.",
+"I bambini scrivono le cose importanti sui disegni.": "Kids write important things on their drawings.",
+"L'armadio della bambina": "The little girl's wardrobe",
+"Quattro carte scoperte, in fila: rosso, viola, verde, rosso.": "Four cards face up, in a row: red, purple, green, red.",
+"Sopra il baule ci sono quattro candele spente. Accendile nell'ordine giusto.": "Above the trunk there are four unlit candles. Light them in the right order.",
+"Le fiamme diventano azzurre. La maledizione è spezzata.": "The flames turn blue. The curse is broken.",
+"Le carte dei tarocchi indicano l'ordine.": "The tarot cards show the order.",
+"Le candele colorate": "The colored candles",
+"Sulla mappa stellare c'è un cerchio rosso attorno a Saturno: «Destinazione».": "On the star map there's a red circle around Saturn: «Destination».",
+"Imposta la destinazione sulla console di comando.": "Set the destination on the command console.",
+"Rotta impostata. La nave vibra, pronta a partire.": "Course set. The ship hums, ready to go.",
+"La mappa stellare ha una destinazione cerchiata.": "The star map has a circled destination.",
+"La rotta": "The course",
+"Marte": "Mars",
+"Giove": "Jupiter",
+"Saturno": "Saturn",
+"Nettuno": "Neptune",
+"Plutone": "Pluto",
+"Dietro la foto della Terra: «Armadietto: 2 0 8 9».": "On the back of the photo of Earth: «Locker: 2 0 8 9».",
+"L'armadietto chiede un codice a 4 cifre.": "The locker asks for a 4-digit code.",
+"Pssst… l'armadietto si apre.": "Pssst… the locker opens.",
+"Gli astronauti nascondono i codici dietro le foto di casa.": "Astronauts hide codes behind photos of home.",
+"L'armadietto": "The locker",
+"Sulla tazza del capitano: «Il tè perfetto si fa a 80°».": "On the captain's mug: «Perfect tea is made at 80°».",
+"Imposta la temperatura del distributore di bevande.": "Set the temperature of the drinks dispenser.",
+"Il distributore borbotta e versa un tè perfetto.": "The dispenser gurgles and pours a perfect tea.",
+"Il capitano ha le sue regole sul tè.": "The captain has his own rules about tea.",
+"Il distributore": "The dispenser",
+"I cristalli brillano tutti insieme e disegnano una X.": "The crystals glow all together and draw an X.",
+"Il pannello ha 9 celle: accendi quelle giuste per alimentare il laboratorio.": "The panel has 9 cells: light up the right ones to power the lab.",
+"Energia ripristinata!": "Power restored!",
+"Guarda come brillano i cristalli.": "Look at how the crystals glow.",
+"Il pannello di energia": "The power panel",
+"Sulla busta dei semi: «Luci di crescita: blu, rosso, blu, viola».": "On the seed packet: «Grow lights: blue, red, blue, purple».",
+"Le luci della serra sono spente: rimettile nell'ordine giusto.": "The greenhouse lights are off: put them back in the right order.",
+"La serra si illumina di viola. Le piante crescono a vista d'occhio!": "The greenhouse glows purple. The plants grow before your eyes!",
+"Le istruzioni sono sulla busta dei semi.": "The instructions are on the seed packet.",
+"Le luci di crescita": "The grow lights",
+"Sull'ultima pagina, la ninna nanna del reparto: Sol – Mi – Sol – Mi.": "On the last page, the ward's lullaby: Sol – Mi – Sol – Mi.",
+"Suona la ninna nanna per far addormentare i bambini.": "Play the lullaby to help the children fall asleep.",
+"I bambini si addormentano sorridendo.": "The children fall asleep smiling.",
+"I libri di favole finiscono con una canzone.": "Fairy-tale books end with a song.",
+"Il carillon della pediatria": "The pediatrics music box",
+"Sulla cartella del triage: «Priorità: rosso, arancione, giallo, verde».": "On the triage chart: «Priority: red, orange, yellow, green».",
+"Il pannello del triage è spento: rimetti le luci nell'ordine delle priorità.": "The triage panel is off: put the lights back in priority order.",
+"Triage acceso: il pronto soccorso è operativo!": "Triage on: the emergency room is up and running!",
+"La cartella del triage elenca le priorità.": "The triage chart lists the priorities.",
+"Le luci del triage": "The triage lights",
+"Protocollo del laboratorio: «Centrifugare i campioni a 3000 giri».": "Lab protocol: «Spin the samples at 3000 rpm».",
+"Imposta la velocità della centrifuga grande.": "Set the speed of the big centrifuge.",
+"Vrrrr… i campioni sono pronti.": "Vrrrr… the samples are ready.",
+"Il protocollo è sul bancone.": "The protocol is on the counter.",
+"La centrifuga": "The centrifuge",
+"Sull'etichetta sbiadita: «Annata 1 8 8 7 – la stessa della credenza».": "On the faded label: «Vintage 1 8 8 7 – same as the sideboard».",
+"La credenza è chiusa da un lucchetto a 4 cifre.": "The sideboard is locked with a 4-digit padlock.",
+"Cigolando, la credenza si apre.": "Creaking, the sideboard opens.",
+"Le bottiglie hanno sempre un'annata.": "Bottles always have a vintage.",
+"La vecchia credenza": "The old sideboard",
+"Sullo spartito, l'ultima danza: La – Sol – Fa – Mi.": "On the sheet music, the last dance: La – Sol – Fa – Mi.",
+"Suona la melodia dell'ultimo ballo sul violino.": "Play the last dance's melody on the violin.",
+"Per un attimo, coppie di fantasmi danzano nella sala…": "For a moment, ghostly couples dance in the hall…",
+"Lo spartito è sul pianoforte.": "The sheet music is on the piano.",
+"Prima sistema il violino.": "First set up the violin.",
+"L'ultimo ballo": "The last dance",
+"Nel quaderno del dottore: «L'interruttore si accende con una grande Z».": "In the doctor's notebook: «The switch turns on with a big Z».",
+"Il pannello ha 9 leve: forma il segno giusto per dare corrente.": "The panel has 9 levers: make the right sign to get the power on.",
+"ZZZAP! Il laboratorio si accende di scintille.": "ZZZAP! The lab lights up with sparks.",
+"Il dottore annotava tutto nel suo quaderno.": "The doctor wrote everything down in his notebook.",
+"L'interruttore": "The switch",
+"Diagnostica del reattore: «Potenza consigliata: 75%».": "Reactor diagnostics: «Recommended power: 75%».",
+"Imposta la potenza del reattore.": "Set the reactor power.",
+"Il reattore ronza tranquillo.": "The reactor hums quietly.",
+"Il tablet diagnostico lo sa.": "The diagnostic tablet knows.",
+"Il reattore": "The reactor",
+"Sul display dello scanner: «Codice farmaci: 3 1 4».": "On the scanner display: «Medicine code: 3 1 4».",
+"L'armadietto chiede un codice a 3 cifre.": "The cabinet asks for a 3-digit code.",
+"Lo scanner medico mostra un codice.": "The medical scanner shows a code.",
+"Nel diario delle stelle: «Stanotte cerca la costellazione a scaletta, in diagonale».": "In the star log: «Tonight look for the staircase constellation, going diagonally».",
+"Sul pannello di 9 stelle, accendi la costellazione giusta.": "On the panel of 9 stars, light up the right constellation.",
+"Il telescopio si punta da solo: che spettacolo!": "The telescope points itself: what a sight!",
+"Il diario delle stelle descrive la forma.": "The star log describes the shape.",
+"La costellazione": "The constellation",
+"Sullo stendardo è ricamata una corona: due punte in alto e la base tutta piena.": "A crown is embroidered on the banner: two points on top and a solid base.",
+"Sopra il trono c'è un sigillo di 9 piastrelle: ricomponi lo stemma.": "Above the throne there's a seal of 9 tiles: rebuild the coat of arms.",
+"Il sigillo brilla: il castello saluta il suo re!": "The seal glows: the castle greets its king!",
+"Guarda lo stendardo.": "Look at the banner.",
+"Il sigillo del re": "The king's seal",
+"Il cuoco ha lasciato un biglietto: «Arrosto a fuoco medio, mai alto!».": "The cook left a note: «Roast on medium heat, never high!».",
+"Regola il fuoco del grande camino.": "Adjust the fire in the big hearth.",
+"Il profumo dell'arrosto riempie il castello.": "The smell of roast fills the castle.",
+"Il cuoco ha lasciato un biglietto sul pollo.": "The cook left a note on the chicken.",
+"Il camino": "The hearth",
+"spento": "off",
+"basso": "low",
+"medio": "medium",
+"alto": "high",
+"Sulle carte magiche, in fila: blu, viola, blu, verde.": "On the magic cards, in a row: blue, purple, blue, green.",
+"Sopra le librerie ci sono quattro cristalli spenti: accendili nell'ordine giusto.": "Above the bookcases there are four unlit crystals: light them in the right order.",
+"La torre si riempie di luce magica!": "The tower fills with magic light!",
+"Le carte magiche indicano l'ordine.": "The magic cards show the order.",
+"I cristalli del mago": "The wizard's crystals",
+"Nell'ultima pagina del libro delle fiabe: la canzone della principessa, Do – Re – Mi – Do.": "On the last page of the fairy-tale book: the princess's song, Do – Re – Mi – Do.",
+"Suona la canzone della principessa sull'arpa.": "Play the princess's song on the harp.",
+"La principessa si sveglia e sorride.": "The princess wakes up and smiles.",
+"Il libro delle fiabe finisce con una canzone.": "The fairy-tale book ends with a song.",
+"Prima sistema l'arpa.": "First set up the harp.",
+"L'arpa": "The harp",
+"Sul ferro di cavallo è inciso: «Fulmine – box 2 7 4».": "Engraved on the horseshoe: «Lightning – stall 2 7 4».",
+"L'armadio delle selle ha un lucchetto a 3 cifre.": "The saddle cabinet has a 3-digit padlock.",
+"Click! L'armadio si apre, profuma di cuoio.": "Click! The cabinet opens, smelling of leather.",
+"I ferri di cavallo portano il numero del box.": "Horseshoes carry the stall number.",
+"L'armadio delle selle": "The saddle cabinet",
+"Sullo scontrino attaccato alla scatola: «Totale: 12,50».": "On the receipt stuck to the box: «Total: 12.50».",
+"La cassa chiede un codice di 4 cifre per aprirsi.": "The register asks for a 4-digit code to open.",
+"DRIIIN! La cassa si apre: pronti a vendere!": "DRIIING! The register opens: ready to sell!",
+"Lo scontrino è attaccato a una scatola.": "The receipt is stuck to a box.",
+"Prima metti il registratore sul bancone.": "First put the register on the counter.",
+"Il registratore di cassa": "The cash register",
+"Nella ciotola c'è la ricetta: «Torta margherita, forno a 180°».": "In the bowl there's the recipe: «Sponge cake, oven at 180°».",
+"Imposta la temperatura giusta del forno.": "Set the oven to the right temperature.",
+"Profumo di torta appena sfornata!": "Smell of freshly baked cake!",
+"La ricetta è nella ciotola.": "The recipe is in the bowl.",
+"Il forno": "The oven",
+"Ricamato sui tovaglioli: «Il tè si serve alle 5 in punto».": "Embroidered on the napkins: «Tea is served at 5 o'clock sharp».",
+"Regola l'orologio sull'ora del tè.": "Set the clock to tea time.",
+"Din don: è l'ora del tè!": "Ding dong: it's tea time!",
+"I tovaglioli ricamati lo sanno.": "The embroidered napkins know.",
+"L'ora del tè": "Tea time",
+"Sul barattolo delle codette: «Insegna: giallo, rosso, giallo, viola».": "On the sprinkles jar: «Sign: yellow, red, yellow, purple».",
+"Le lucine dell'insegna sono fulminate: rimettile nell'ordine giusto.": "The sign's lights are burnt out: put them back in the right order.",
+"L'insegna si accende: Pasticceria Zucchero!": "The sign lights up: Sugar Bakery!",
+"Il barattolo delle codette ha un'etichetta.": "The sprinkles jar has a label.",
+"L'insegna": "The sign",
+"Sul coperchio dei cioccolatini, disegnato col cacao, un grande cuore.": "On the lid of the chocolate box, drawn in cocoa, a big heart.",
+"Sul muro c'è uno stampo di 9 piastrelle: forma il disegno giusto.": "On the wall there's a mold of 9 tiles: make the right shape.",
+"Lo stampo si riempie di cioccolato: a forma di cuore!": "The mold fills with chocolate: heart-shaped!",
+"La scatola dei cioccolatini ha un disegno.": "The chocolate box has a drawing.",
+"Lo stampo segreto": "The secret mold",
+"La mia cameretta": "My little bedroom",
+"Orsetto": "Teddy bear",
+"Sveglia": "Alarm clock",
+"Libri": "Books",
+"Fila di libri": "Row of books",
+"Trenino": "Toy train",
+"Dinosauro": "Dinosaur",
+"Matite": "Pencils",
+"Quaderni": "Notebooks",
+"Pastelli": "Crayons",
+"Robot": "Robot",
+"Disegno": "Drawing",
+"Poster": "Poster",
+"Pallone": "Ball",
+"Torcia": "Flashlight",
+"Lampada": "Lamp",
+"Salvadanaio": "Piggy bank",
+"Cubo magico": "Magic cube",
+"Macchinina": "Toy car",
+"Zaino": "Backpack",
+"Piantina": "Little plant",
+"Mappamondo": "Globe",
+"La camera": "The bedroom",
+"Portatile": "Laptop",
+"Tazza": "Mug",
+"Radio": "Radio",
+"Noodles": "Noodles",
+"Latte": "Milk",
+"Succo di frutta": "Fruit juice",
+"Mappa": "Map",
+"Calendario": "Calendar",
+"Chitarra": "Guitar",
+"Scarpe": "Shoes",
+"Cuffie": "Headphones",
+"Il bagno condiviso": "The shared bathroom",
+"Spazzolino": "Toothbrush",
+"Sapone": "Soap",
+"Shampoo": "Shampoo",
+"Spugna": "Sponge",
+"Paperella": "Rubber duck",
+"Carta igienica": "Toilet paper",
+"Cesto": "Basket",
+"Rasoio": "Razor",
+"Dentifricio": "Toothpaste",
+"Asciugamani": "Towels",
+"Phon": "Hair dryer",
+"Cotone": "Cotton",
+"Sali da bagno": "Bath salts",
+"La cucina": "The kitchen",
+"Sale": "Salt",
+"Pepe": "Pepper",
+"Basilico": "Basil",
+"Padella": "Frying pan",
+"Pentola": "Pot",
+"Teiera": "Teapot",
+"Ricettario": "Recipe book",
+"Piatti": "Plates",
+"Bicchieri": "Glasses",
+"Tazze": "Cups",
+"Fruttiera": "Fruit bowl",
+"Formaggio": "Cheese",
+"Uova": "Eggs",
+"Burro": "Butter",
+"Barattolo": "Jar",
+"Tostapane": "Toaster",
+"Tagliere": "Cutting board",
+"Fiori": "Flowers",
+"Orologio": "Clock",
+"La camera da letto": "The bedroom",
+"Profumo": "Perfume",
+"Candela": "Candle",
+"Pigiama": "Pajamas",
+"Calzini": "Socks",
+"Foto": "Photo",
+"Specchio": "Mirror",
+"Pianta": "Plant",
+"Ciabatte": "Slippers",
+"Abat-jour": "Bedside lamp",
+"Portagioie": "Jewelry box",
+"Spazzola": "Hairbrush",
+"Cesto dei panni": "Laundry basket",
+"Cappello": "Hat",
+"Telefono": "Phone",
+"Il bagno": "The bathroom",
+"Bagnoschiuma": "Bubble bath",
+"Cactus": "Cactus",
+"Quadretto": "Little picture",
+"Il soggiorno": "The living room",
+"Televisore": "TV",
+"Joypad": "Gamepad",
+"Console": "Console",
+"Telecomando": "Remote",
+"Gomitolo": "Ball of yarn",
+"Cuscino": "Cushion",
+"Dischi": "Records",
+"Macchina fotografica": "Camera",
+"Foto di noi": "Photo of us",
+"Quadro": "Painting",
+"Riviste": "Magazines",
+"Giochi da tavolo": "Board games",
+"Cassa": "Speaker",
+"Pane": "Bread",
+"Ciotole": "Bowls",
+"Bottiglia": "Bottle",
+"Uva": "Grapes",
+"Fragole": "Strawberries",
+"Bollitore": "Kettle",
+"Macchina del caffè": "Coffee maker",
+"Olio": "Oil",
+"Valigia": "Suitcase",
+"Il vecchio orsetto": "The old teddy bear",
+"Magliette": "T-shirts",
+"Vestito": "Dress",
+"Sciarpa": "Scarf",
+"Maglioni": "Sweaters",
+"La solita mappa": "The same old map",
+"Foto del matrimonio": "Wedding photo",
+"Lo studio": "The study",
+"Monitor": "Monitor",
+"Tastiera": "Keyboard",
+"Mouse": "Mouse",
+"Raccoglitori": "Binders",
+"Coppa": "Trophy",
+"Diploma": "Diploma",
+"Portapenne": "Pen holder",
+"Stampante": "Printer",
+"La cameretta": "The nursery",
+"Biberon": "Baby bottle",
+"Crema": "Cream",
+"Favole": "Fairy tales",
+"Stellina": "Little star",
+"Puzzle": "Puzzle",
+"Sonaglino": "Rattle",
+"Cubi": "Blocks",
+"Lucina": "Night light",
+"Pannolini": "Diapers",
+"Coniglietto": "Bunny",
+"Carillon": "Music box",
+"Luna": "Moon",
+"Il soggiorno open space": "The open-plan living room",
+"Foto della spiaggia": "Beach photo",
+"La stanza dei bambini": "The kids' room",
+"Il terrazzo": "The terrace",
+"Limone": "Lemon",
+"Vasetto di fiori": "Little flower pot",
+"Annaffiatoio": "Watering can",
+"Lanterna": "Lantern",
+"Occhiali da sole": "Sunglasses",
+"Caraffa di limonata": "Lemonade jug",
+"L'ingresso": "The hallway",
+"Svuotatasche": "Key tray",
+"Posta": "Mail",
+"Ombrello": "Umbrella",
+"Stivali": "Boots",
+"Borsa": "Bag",
+"Foto di famiglia": "Family photo",
+"La lavanderia": "The laundry room",
+"Detersivo": "Detergent",
+"Ammorbidente": "Fabric softener",
+"Ferro da stiro": "Iron",
+"Asse da stiro": "Ironing board",
+"Mollette": "Clothespins",
+"Calzini spaiati": "Odd socks",
+"Secchio": "Bucket",
+"Guanti": "Gloves",
+"Il garage": "The garage",
+"Cassetta degli attrezzi": "Toolbox",
+"Barattoli di vernice": "Paint cans",
+"Skateboard": "Skateboard",
+"Guanti da lavoro": "Work gloves",
+"Lanterna da campeggio": "Camping lantern",
+"Trapano": "Drill",
+"Bicicletta": "Bicycle",
+"Il giardino d'inverno": "The winter garden",
+"Ficus": "Ficus",
+"Semi": "Seeds",
+"Casetta per uccellini": "Birdhouse",
+"La soffitta": "The attic",
+"Vecchia macchina fotografica": "Old camera",
+"Album di foto": "Photo album",
+"Cavallo a dondolo": "Rocking horse",
+"Il vecchio trenino": "The old toy train",
+"Vecchia radio": "Old radio",
+"Il mio vecchio disegno": "My old drawing",
+"La mappa di sempre": "The map of a lifetime",
+"Vestito della nonna": "Grandma's dress",
+"La grande cucina": "The big kitchen",
+"Ricettario della nonna": "Grandma's recipe book",
+"Barattolo dei biscotti": "Cookie jar",
+"Mattarello": "Rolling pin",
+"Lo studio di papà": "Dad's study",
+"La mia vecchia cameretta": "My old bedroom",
+"Il mio primo disegno": "My first drawing",
+"L'accettazione": "Reception",
+"Registro": "Register",
+"Opuscoli informativi": "Leaflets",
+"Cartellone": "Notice board",
+"Gel igienizzante": "Hand sanitizer",
+"Mascherine": "Face masks",
+"Bicchierini": "Paper cups",
+"Orsetto smarrito": "Lost teddy bear",
+"Sedia a rotelle": "Wheelchair",
+"L'ambulatorio": "The clinic",
+"Termometro": "Thermometer",
+"Bende": "Bandages",
+"Bilancia": "Scale",
+"Tabella della vista": "Eye chart",
+"Lastra": "X-ray",
+"Cartella clinica": "Medical chart",
+"Camice del paziente": "Patient gown",
+"Otoscopio": "Otoscope",
+"Cassetta del pronto soccorso": "First aid kit",
+"Farmaci": "Medicines",
+"Stetoscopio": "Stethoscope",
+"La farmacia": "The pharmacy",
+"Farmaci rossi": "Red medicines",
+"Farmaci blu": "Blue medicines",
+"Farmaci verdi": "Green medicines",
+"Farmaci gialli": "Yellow medicines",
+"Vaccini": "Vaccines",
+"Ricetta": "Prescription",
+"Portapillole": "Pill box",
+"La stanza di degenza": "The patient room",
+"Bicchiere d'acqua": "Glass of water",
+"Biglietto di auguri": "Get-well card",
+"Monitor cardiaco": "Heart monitor",
+"Cartella": "Chart",
+"Misuratore di pressione": "Blood pressure monitor",
+"Flebo": "IV drip",
+"La sala operatoria": "The operating room",
+"Ferri chirurgici": "Surgical instruments",
+"Garze": "Gauze",
+"Disinfettante": "Disinfectant",
+"Teli": "Drapes",
+"Camici": "Scrubs",
+"Bombola d'ossigeno": "Oxygen tank",
+"Kit di emergenza": "Emergency kit",
+"L'ingresso della villa": "The manor hall",
+"Candelabro": "Candelabra",
+"Corvo impagliato": "Stuffed crow",
+"Ritratto maledetto": "Cursed portrait",
+"Vecchia chiave": "Old key",
+"Ombrello nero": "Black umbrella",
+"Pendolo": "Pendulum clock",
+"Maschera": "Mask",
+"Diario": "Diary",
+"Zucca": "Pumpkin",
+"Teschio maledetto": "Cursed skull",
+"Ragnatela": "Cobweb",
+"La biblioteca": "The library",
+"Libro di incantesimi": "Spell book",
+"Libro antico": "Ancient book",
+"Clessidra": "Hourglass",
+"Sfera di cristallo": "Crystal ball",
+"Tarocchi": "Tarot cards",
+"Corvo": "Crow",
+"Ritratto": "Portrait",
+"Spartito antico": "Ancient sheet music",
+"Grammofono": "Gramophone",
+"La cucina abbandonata": "The abandoned kitchen",
+"Calderone": "Cauldron",
+"Pentolone": "Big pot",
+"Barattolo strano": "Strange jar",
+"Barattolo con gli occhi": "Jar of eyes",
+"Pozione verde": "Green potion",
+"Pozione viola": "Purple potion",
+"Piatti impolverati": "Dusty plates",
+"Ratto impagliato": "Stuffed rat",
+"Orologio fermo": "Stopped clock",
+"Bottiglia polverosa": "Dusty bottle",
+"Teschio": "Skull",
+"La cameretta della bambola": "The doll's room",
+"Bambola maledetta": "Cursed doll",
+"Carillon stregato": "Haunted music box",
+"Orsetto scucito": "Torn teddy bear",
+"Ritratto della bambina": "Portrait of the little girl",
+"Disegno inquietante": "Creepy drawing",
+"Vestitino": "Little dress",
+"Cappellino": "Little hat",
+"La soffitta dei Corvi": "The Crowes' attic",
+"Scrigno maledetto": "Cursed chest",
+"Grimorio": "Grimoire",
+"Chiave d'argento": "Silver key",
+"Quadro coperto": "Covered painting",
+"Specchio maledetto": "Cursed mirror",
+"Album di famiglia": "Family album",
+"La plancia": "The bridge",
+"Tablet di bordo": "Ship's tablet",
+"Cuffie radio": "Radio headset",
+"Mappa stellare": "Star map",
+"Foto della Terra": "Photo of Earth",
+"Diario di bordo": "Logbook",
+"Modellino di Saturno": "Saturn model",
+"Razzo in miniatura": "Mini rocket",
+"Alieno di peluche": "Plush alien",
+"Orologio di bordo": "Ship's clock",
+"Robot di bordo": "Ship's robot",
+"Gli alloggi": "The quarters",
+"Tablet": "Tablet",
+"Foto di casa": "Photo of home",
+"Sacco a pelo": "Sleeping bag",
+"Ciabatte magnetiche": "Magnetic slippers",
+"Tuta spaziale": "Space suit",
+"La mensa": "The mess hall",
+"Pasti liofilizzati": "Freeze-dried meals",
+"Bevanda con cannuccia": "Drink with a straw",
+"Vassoio magnetico": "Magnetic tray",
+"Tazza del capitano": "Captain's mug",
+"Frutta idroponica": "Hydroponic fruit",
+"Pillole nutritive": "Nutrition pills",
+"Menu stellare": "Star menu",
+"Il laboratorio": "The lab",
+"Microscopio": "Microscope",
+"Provette": "Test tubes",
+"Cristallo alieno": "Alien crystal",
+"Campioni": "Samples",
+"Cella di energia": "Energy cell",
+"Mappa dei pianeti": "Planet map",
+"Campione strano": "Strange sample",
+"La serra idroponica": "The hydroponic greenhouse",
+"Pianta idroponica": "Hydroponic plant",
+"Basilico spaziale": "Space basil",
+"Albero nano": "Dwarf tree",
+"Cactus marziano": "Martian cactus",
+"La pediatria": "Pediatrics",
+"Coniglietto dottore": "Doctor bunny",
+"Ambulanza giocattolo": "Toy ambulance",
+"Palloncino": "Balloon",
+"Libri di favole": "Fairy-tale books",
+"Pigiamino": "Little pajamas",
+"Il pronto soccorso": "The emergency room",
+"Defibrillatore": "Defibrillator",
+"Stampelle": "Crutches",
+"Sacca di sangue": "Blood bag",
+"Cerotti": "Band-aids",
+"Cartella del triage": "Triage chart",
+"Il laboratorio analisi": "The analysis lab",
+"Piastre di coltura": "Culture plates",
+"Centrifuga": "Centrifuge",
+"Pipetta": "Pipette",
+"Campioni di sangue": "Blood samples",
+"Camice da laboratorio": "Lab coat",
+"Protocollo": "Protocol",
+"Tabella dei valori": "Values chart",
+"La cantina": "The cellar",
+"Ragno maledetto": "Cursed spider",
+"Forma di formaggio": "Wheel of cheese",
+"Chiave della cantina": "Cellar key",
+"La sala da ballo": "The ballroom",
+"Maschera stregata": "Haunted mask",
+"Ventaglio": "Fan",
+"Spartito": "Sheet music",
+"Scarpette da ballo": "Dancing shoes",
+"Calice": "Goblet",
+"Rose": "Roses",
+"Ritratto della ballerina": "Portrait of the dancer",
+"Violino": "Violin",
+"Il laboratorio del dottore": "The doctor's lab",
+"Ampolla fumante": "Smoking flask",
+"Cervello in barattolo": "Brain in a jar",
+"Bobina elettrica": "Electric coil",
+"Ossa": "Bones",
+"Pozione": "Potion",
+"Quaderno del dottore": "Doctor's notebook",
+"La sala macchine": "The engine room",
+"Chiave inglese": "Wrench",
+"Refrigerante": "Coolant",
+"Rotolo di cavi": "Coil of cables",
+"Cassetta attrezzi": "Toolbox",
+"Manometro": "Pressure gauge",
+"Tablet diagnostico": "Diagnostic tablet",
+"Drone di riparazione": "Repair drone",
+"L'infermeria di bordo": "The sick bay",
+"Scanner medico": "Medical scanner",
+"Kit medico": "Medical kit",
+"Pillole": "Pills",
+"Integratore": "Supplement",
+"L'osservatorio": "The observatory",
+"Telescopio": "Telescope",
+"Globo celeste": "Celestial globe",
+"Meteorite": "Meteorite",
+"Diario delle stelle": "Star log",
+"Statuina dell'astronauta": "Astronaut figurine",
+"Razzo": "Rocket",
+"La sala del trono": "The throne room",
+"Corona del re": "King's crown",
+"Scettro": "Scepter",
+"Calice d'oro": "Golden goblet",
+"Scudo": "Shield",
+"Stendardo": "Banner",
+"Arazzo": "Tapestry",
+"Scrigno": "Treasure chest",
+"Cuscino reale": "Royal cushion",
+"Chiave del tesoro": "Treasure key",
+"La cucina del castello": "The castle kitchen",
+"Pollo arrosto": "Roast chicken",
+"Pagnotta": "Loaf of bread",
+"Cesto di mele": "Basket of apples",
+"Brocca": "Jug",
+"Mestolo di legno": "Wooden ladle",
+"Treccia d'aglio": "Garlic braid",
+"La torre del mago": "The wizard's tower",
+"Bacchetta magica": "Magic wand",
+"Libro di magie": "Book of magic",
+"Gufo": "Owl",
+"Pozione azzurra": "Blue potion",
+"Carte magiche": "Magic cards",
+"Mappa delle stelle": "Map of the stars",
+"La camera della principessa": "The princess's room",
+"Tiara": "Tiara",
+"Abito da ballo": "Ball gown",
+"Abito della festa": "Party dress",
+"Unicorno di peluche": "Plush unicorn",
+"Libro delle fiabe": "Fairy-tale book",
+"Ritratto della regina": "Portrait of the queen",
+"Pantofoline": "Little slippers",
+"Arpa": "Harp",
+"Le scuderie": "The stables",
+"Sella": "Saddle",
+"Ferro di cavallo": "Horseshoe",
+"Striglia": "Curry comb",
+"Carote": "Carrots",
+"Mele per i cavalli": "Apples for the horses",
+"Corda": "Rope",
+"Cappello da cavaliere": "Rider's hat",
+"La vetrina": "The shop window",
+"Torta alle fragole": "Strawberry cake",
+"Cupcake": "Cupcake",
+"Macaron": "Macaron",
+"Ciambella": "Donut",
+"Registratore di cassa": "Cash register",
+"Lavagna del menu": "Menu board",
+"Scatola per torte": "Cake box",
+"Nastri": "Ribbons",
+"Il laboratorio dei dolci": "The pastry kitchen",
+"Impastatrice": "Stand mixer",
+"Ciotola": "Bowl",
+"Frusta": "Whisk",
+"Sacco di farina": "Bag of flour",
+"Zucchero": "Sugar",
+"Stampini": "Cookie cutters",
+"Codette colorate": "Colored sprinkles",
+"La sala da tè": "The tea room",
+"Tazza da tè": "Teacup",
+"Alzatina di dolcetti": "Cake stand",
+"Zuccheriera": "Sugar bowl",
+"Tovaglioli": "Napkins",
+"Lavagna del tè": "Tea board",
+"Il magazzino": "The storeroom",
+"Scatole per torte": "Cake boxes",
+"Tavolette di cioccolato": "Chocolate bars",
+"Codette": "Sprinkles",
+"Sacco di cacao": "Bag of cocoa",
+"Inventario": "Inventory",
+"La stanza del cioccolato": "The chocolate room",
+"Fontana di cioccolato": "Chocolate fountain",
+"Cioccolatini": "Chocolates",
+"Tavoletta": "Chocolate bar",
+"Scatola regalo": "Gift box",
+"Torta al cioccolato": "Chocolate cake",
+"Lavagna": "Chalkboard",
+"Sale, pepe e olio sullo stesso mobile": "Salt, pepper and oil on the same unit",
+"Spazzolino e dentifricio insieme": "Toothbrush and toothpaste together",
+"Prodotti per lavarsi tutti insieme": "Bath products all together",
+"Libri e riviste sullo stesso mobile": "Books and magazines on the same unit",
+"Angolo videogiochi completo": "Complete gaming corner",
+"Postazione del computer completa": "Complete computer station",
+"Stoviglie sullo stesso mobile": "Dishes on the same unit",
+"Scarpe e ciabatte in coppia": "Shoes and slippers in pairs",
+"Giochi tutti in un angolo": "Toys all in one corner",
+"Matite e quaderni in ordine": "Pencils and notebooks tidy",
+"Angolo per prepararsi": "A corner to get ready",
+"Angolo della musica": "Music corner",
+"Tutto pronto per il cambio": "Everything ready for changing",
+"Angolo colazione": "Breakfast corner",
+"Sveglia e luce accanto al letto": "Alarm clock and light by the bed",
+"Pentole sul fornello o lì accanto": "Pots on the stove or next to it",
+"Piante vicino alla luce": "Plants near the light",
+"Peluche vicino al lettino": "Plushies near the crib",
+"Asciugamani a portata di mano": "Towels within reach",
+"Telecomando vicino al divano": "Remote near the sofa",
+"Chiavi e posta pronte all'uscita": "Keys and mail ready by the door",
+"Detersivi vicini": "Detergents close together",
+"Attrezzi tutti insieme": "Tools all together",
+"Tutto per seminare": "Everything for sowing",
+"Angolo dei dolci della nonna": "Grandma's baking corner",
+"Pronti per prendere il sole": "Ready to sunbathe",
+"Bici e casco insieme": "Bike and helmet together",
+"Ferro vicino all'asse da stiro": "Iron near the ironing board",
+"I ricordi tutti nello stesso angolo": "Memories all in the same corner",
+"I vecchi giocattoli insieme": "Old toys together",
+"Ferri e monitor a portata del chirurgo": "Instruments and monitor within the surgeon's reach",
+"I ferri chirurgici sullo stesso carrello": "Surgical instruments on the same trolley",
+"Strumenti della visita insieme": "Exam tools together",
+"Tutto per l'igiene sullo stesso mobile": "Hygiene supplies on the same unit",
+"Flebo e monitor accanto al letto": "IV and monitor next to the bed",
+"Fiori e biglietti sullo stesso comodino": "Flowers and cards on the same nightstand",
+"Sedia a rotelle pronta all'ingresso": "Wheelchair ready at the entrance",
+"Bancone in ordine": "Tidy counter",
+"Ossigeno vicino al lettino operatorio": "Oxygen near the operating table",
+"Bicchieri e tazze insieme": "Glasses and cups together",
+"Un angolo accogliente per i pazienti": "A cozy corner for patients",
+"Le luci tutte insieme": "Lights all together",
+"Gli oggetti magici sullo stesso mobile": "Magic objects on the same unit",
+"Pozioni e barattoli in dispensa": "Potions and jars in the pantry",
+"Corvi e teschi in alto, a sorvegliare": "Crows and skulls up high, keeping watch",
+"I giocattoli tutti insieme": "Toys all together",
+"Una candela alla finestra": "A candle at the window",
+"Dischi vicino al grammofono": "Records near the gramophone",
+"Postazione di comando in ordine": "Tidy command station",
+"I ricordi del viaggio sullo stesso scaffale": "Travel souvenirs on the same shelf",
+"Microscopio e provette sullo stesso banco": "Microscope and test tubes on the same bench",
+"Campioni alieni tutti insieme": "Alien samples all together",
+"Celle di energia insieme": "Energy cells together",
+"Tuta e casco vicini": "Suit and helmet close together",
+"Un angolo di casa nella cuccetta": "A bit of home in the bunk",
+"Piante alla luce o nelle vasche": "Plants in the light or in the tanks",
+"Giochi tutti nello stesso angolo": "Toys all in the same corner",
+"Strumenti del laboratorio sullo stesso banco": "Lab tools on the same bench",
+"Emergenza tutta sullo stesso carrello": "Emergency kit all on the same trolley",
+"Bottiglie tutte insieme": "Bottles all together",
+"Gli esperimenti sullo stesso scaffale": "Experiments on the same shelf",
+"Il necessario per il ballo insieme": "Ball essentials together",
+"Attrezzi sullo stesso banco": "Tools on the same bench",
+"Ricambi del reattore insieme": "Reactor spares together",
+"Farmaci tutti nell'armadietto": "Medicines all in the cabinet",
+"Collezione spaziale sullo stesso scaffale": "Space collection on the same shelf",
+"Corona e scettro accanto al trono": "Crown and scepter next to the throne",
+"La tavola apparecchiata": "The table is set",
+"La dispensa sullo stesso mobile": "Pantry goods on the same unit",
+"Gli strumenti magici sullo stesso mobile": "Magic tools on the same unit",
+"Le pozioni tutte insieme": "Potions all together",
+"La toeletta della principessa": "The princess's vanity",
+"Finimenti tutti insieme": "Tack all together",
+"Fiori e candele alla finestra": "Flowers and candles at the window",
+"I dolcetti tutti in vetrina": "Treats all in the window",
+"La cassa in ordine": "Tidy register",
+"Tutto per impastare sullo stesso piano": "Everything for kneading on the same counter",
+"Il servizio da tè sullo stesso tavolo": "Tea set on the same table",
+"Cioccolato tutto insieme": "Chocolate all together",
+"I sacchi tutti nello stesso angolo": "Sacks all in the same corner",
+"Fiori alla finestra": "Flowers at the window",
+"Casa": "Home",
+"Otto traslochi, una vita intera.": "Eight moves, a whole life.",
+"Ospedale": "Hospital",
+"Un reparto da rimettere in piedi prima dell'apertura.": "A ward to get back on its feet before opening day.",
+"L'Ospedale San Giorgio apre le porte.<br>Ogni farmaco al suo colore, ogni letto rifatto, ogni paziente al sicuro.": "St. George Hospital opens its doors.<br>Every medicine by its color, every bed made, every patient safe.",
+"Villa horror": "Haunted manor",
+"Una villa abbandonata, oggetti che non vogliono stare al loro posto.": "An abandoned manor, with objects that refuse to stay put.",
+"L'ultimo oggetto maledetto torna al suo posto.<br>Le candele si spengono da sole. Villa Corvi, finalmente, dorme.": "The last cursed object returns to its place.<br>The candles go out by themselves. Crowe Manor, at last, sleeps.",
+"Astronave": "Spaceship",
+"La Stella Polare parte domani: sistema la nave in assenza di gravità.": "The North Star leaves tomorrow: set up the ship in zero gravity.",
+"Motori accesi, tutto agganciato al suo posto.<br>La Stella Polare parte verso le stelle. Buon viaggio!": "Engines on, everything locked in place.<br>The North Star heads for the stars. Have a good trip!",
+"Castello": "Castle",
+"Corone, pozioni e selle: il re torna domani!": "Crowns, potions and saddles: the king returns tomorrow!",
+"Il re entra nel castello e trova tutto perfetto.<br>Stanotte si festeggia, come nelle fiabe.": "The king enters the castle and finds everything perfect.<br>Tonight we celebrate, just like in fairy tales.",
+"Pasticceria": "Bakery",
+"Torte, cioccolato e tè: si inaugura domani!": "Cakes, chocolate and tea: opening tomorrow!",
+"La Pasticceria Zucchero apre le porte.<br>Il profumo di torte arriva fino in fondo alla strada!": "Sugar Bakery opens its doors.<br>The smell of cake reaches the end of the street!",
+"le coperte": "the blankets",
+"il cassetto": "the drawer",
+"il frigo": "the fridge",
+"il frigorifero": "the fridge",
+"l'armadio": "the wardrobe",
+"il vecchio armadio": "the old wardrobe",
+"la scarpiera": "the shoe cabinet",
+"la dispensa": "the pantry",
+"il frigo dei campioni": "the sample fridge",
+"il frigo dell'emoteca": "the blood bank fridge",
+"l'armadietto dei farmaci": "the medicine cabinet",
+"l'armadio delle selle": "the saddle cabinet",
+"la vecchia credenza": "the old sideboard",
+"il frigo dei vaccini": "the vaccine fridge",
+"l'armadio sterile": "the sterile cabinet",
+"l'armadietto": "the locker",
+"la cella frigorifera": "the cold room"
+});
 // ================= Storia =================
 const HOUSES=[
  {year:"2004",name:"Casa dei miei",story:"Undici anni. I miei hanno cambiato casa e, per la prima volta, ho una stanza tutta per me."},
@@ -500,7 +1636,7 @@ function allowed(it,s){if(R&&R.creative)return!!s&&(!s.cont||fits(it,s));return!
 const MCACHE={};function modelOf(k){return MCACHE[k]||(MCACHE[k]=makeModel(k))}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function loadRoom(i,intro=true){
-  ri=i;showNext(false);applyLook(i);N=room.N;finished=false;drag=null;hover=null;hint=null;FX.length=0;
+  ri=i;ROOM_T0=performance.now();showNext(false);applyLook(i);N=room.N;finished=false;drag=null;hover=null;hint=null;FX.length=0;
   oy=300;computeBase();cam={x:home.x,y:home.y,z:1};
   RULE=MODE==="creative"?{time:0,errs:0}:{time:SET.time,errs:SET.errs};errors=0;timeLeft=RULE.time*60;timerOn=false;placeStep=0;
   if(MODE!=="creative")store("scatoloni3-cur",String(i));
@@ -511,12 +1647,12 @@ function loadRoom(i,intro=true){
   items=shuffle(items.concat(initCombos(i)));
   cartons=room.cartons.map(([x,y])=>({kind:"carton",x,y,z:0,w:1.1,d:1.1,h:.9,c:"#d39a5e",queue:[],decos:[]}));
   let ck=0;for(const it of items){if(it.inK){const s=R.slots.find(s=>s.kind===it.inK&&!s.item&&fits(it,s));if(s){it.state="slot";it.slot=s;s.item=it;it.x=s.x;it.y=s.y;it.z=s.z;continue}}cartons[ck++%cartons.length].queue.push(it)}
-  R.pieces=computePieces();arrApply(arrLog());petInit();
+  R.pieces=computePieces();arrApply(arrLog());petInit();R.freeHints=3;updHintBadge();
   const H=HOUSES[room.h];
   updateCount();dirty=true;
   if(intro){
     const first=i===0||ROOMS[i-1].h!==room.h;
-    if(first)overlay(`<div class="year">${H.year}</div><h2>${H.name}</h2><p>${H.story}</p><p class="how">Prima arreda la stanza: colori, tende e mobili dove vuoi. Poi apri gli scatoloni: ogni oggetto va dove ha senso, ma il punto esatto lo scegli tu. Le stelle ⭐ premiano l\'armonia. Tocca gli oggetti per scoprire indizi 🧩.</p>`,[["Inizia","primary",()=>lookMenu()]]);
+    if(first)overlay(`<div class="year">${H.year}</div><h2>${H.name}</h2><p>${H.story}</p><p class="how">${L("Prima arreda la stanza: colori, tende e mobili dove vuoi. Poi apri gli scatoloni: ogni oggetto va dove ha senso, ma il punto esatto lo scegli tu. Le stelle ⭐ premiano l'armonia. Tocca gli oggetti per scoprire indizi 🧩.","First decorate the room: colors, curtains and furniture wherever you like. Then open the boxes: every object goes where it makes sense, but you pick the exact spot. Stars ⭐ reward harmony. Tap objects to discover clues 🧩.")}</p>`,[[L("Inizia","Start"),"primary",()=>lookMenu()]]);
     else{showToast(`${H.name} · ${room.name}`);lookMenu()}
   }else showToast(room.name);
 }
@@ -570,23 +1706,28 @@ function check(){
   updateCount();
   if(finished)return;
   if(items.some(i=>i.state!=="slot"||i.part)){
-    if(items.some(i=>i.part)&&items.every(i=>i.part||i.state==="slot")&&!R.partNag){R.partNag=1;showToast("Ci sono ancora pezzi da ricomporre 🔧")}
+    if(items.some(i=>i.part)&&items.every(i=>i.part||i.state==="slot")&&!R.partNag){R.partNag=1;showToast(L("Ci sono ancora pezzi da ricomporre 🔧","There are still pieces to put together 🔧"))}
     return}
   const wrong=items.filter(i=>!allowed(i,i.slot));
   items.forEach(i=>i.bad=wrong.includes(i));
   const left=R.creative?[]:(R.puzzles||[]).filter(p=>!p.solved);
-  if(!wrong.length&&left.length){if(!R.puzzleNag){R.puzzleNag=1;showToast("Tutto in ordine! Manca ancora un enigma 🧩")}dirty=true;return}
-  if(!wrong.length){finished=true;const c=P(N/2,N/2,1);for(let k=0;k<4;k++)setTimeout(()=>sparkle(c[0]+(Math.random()-.5)*300,c[1]-Math.random()*200,8),k*150);setTimeout(win,900)}
-  else{showToast(wrong.length===1?"Un oggetto è in un posto strano":`${wrong.length} oggetti sono in posti strani`);SFX.wrong()}
+  if(!wrong.length&&left.length){if(!R.puzzleNag){R.puzzleNag=1;showToast(L("Tutto in ordine! Manca ancora un enigma 🧩","All tidy! There's still a puzzle left 🧩"))}dirty=true;return}
+  if(!wrong.length){finished=true;const c=P(N/2,N/2,1);confetti(c[0],c[1]-60,70);for(let k=0;k<4;k++)setTimeout(()=>sparkle(c[0]+(Math.random()-.5)*300,c[1]-Math.random()*200,8),k*150);setTimeout(()=>confetti(c[0]+(Math.random()-.5)*200,c[1]-120,40),350);setTimeout(win,1100)}
+  else{showToast(wrong.length===1?L("Un oggetto è in un posto strano","One object is in an odd place"):L(`${wrong.length} oggetti sono in posti strani`,`${wrong.length} objects are in odd places`));SFX.wrong()}
   dirty=true;
 }
 
 // ---------- effetti (sbuffi e scintille) ----------
 function puff(x,y,n=8){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=25+Math.random()*45;FX.push({t:"puff",x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*.5-18,r:4+Math.random()*6,t0:now,life:500+Math.random()*350})}}
 function sparkle(x,y,n=6){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=30+Math.random()*60;FX.push({t:"star",x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-30,r:3+Math.random()*4,t0:now,life:550+Math.random()*350})}}
+const CONF=["#ff6f91","#ffc75f","#4cc9f0","#90be6d","#c77dff","#ff9671","#ffffff"];
+function confetti(x,y,n=50){for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,sp=140+Math.random()*260;FX.push({t:"conf",x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:3+Math.random()*3.5,rot:Math.random()*6,vr:(Math.random()-.5)*14,c:CONF[i%CONF.length],t0:now+Math.random()*120,life:1500+Math.random()*900})}}
+function ring(x,y,c="#ffffff"){FX.push({t:"ring",x,y,vx:0,vy:0,r:6,c,t0:now,life:420})}
 function drawFX(){
   for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=(now-f.t0)/f.life;if(p<0)continue;if(p>=1){FX.splice(i,1);continue}
     const s=(now-f.t0)/1000,x=f.x+f.vx*s,y=f.y+f.vy*s+(f.t==="star"?40*s*s:-10*s);
+    if(f.t==="conf"){const X=f.x+f.vx*s*(1-s*.35),Y=f.y+f.vy*s+260*s*s;ctx.save();ctx.globalAlpha=p>.75?(1-p)*4:1;ctx.translate(X,Y);ctx.rotate(f.rot+f.vr*s);ctx.scale(1,Math.cos(now/90+f.rot)*.9+.1);ctx.fillStyle=f.c;ctx.fillRect(-f.r,-f.r*.55,f.r*2,f.r*1.1);ctx.restore();continue}
+    if(f.t==="ring"){ctx.save();ctx.globalAlpha=(1-p)*.9;ctx.beginPath();ctx.ellipse(f.x,f.y,f.r+p*34,(f.r+p*34)*.5,0,0,7);ctx.lineWidth=3*(1-p)+.5;ctx.strokeStyle=f.c;ctx.stroke();ctx.restore();continue}
     ctx.save();ctx.globalAlpha=1-p;
     if(f.t==="puff"){ctx.beginPath();ctx.arc(x,y,f.r*(1+p*1.4),0,7);ctx.fillStyle="#fffaf2";ctx.fill();ctx.lineWidth=1.2;ctx.strokeStyle="rgba(59,42,38,.45)";ctx.stroke()}
     else{const r=f.r*(1-p*.4);ctx.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?r*.35:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle="#fff3a8";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=INK;ctx.stroke()}
@@ -642,11 +1783,17 @@ function drawShell(){
   ctx.save();ctx.globalAlpha=.35;poly(wquad("R",0,N,0,1.2),TONE);ctx.restore();
   // pavimento
   poly([P(0,0,0),P(N,0,0),P(N,N,0),P(0,N,0)],fl);
-  if(room.fp==="wood"){for(let y=.5;y<N;y+=.5)line(P(0,y,0),P(N,y,0),"rgba(80,40,20,.16)");
+  if(room.fp==="wood"){for(let j=0;j<N*2;j++){const y=j*.5;let x0=0;for(let x=(j*1.37)%2.4+.3;x0<N;x+=2.4){const x1=Math.min(N,x);const h=Math.sin(j*12.9898+x0*78.233)*43758.5453%1;poly([P(x0,y,0),P(x1,y,0),P(x1,y+.5,0),P(x0,y+.5,0)],h>.3?"rgba(255,240,220,.07)":h<-.3?"rgba(80,40,20,.07)":"rgba(0,0,0,0)");x0=x1}}
+    for(let y=.5;y<N;y+=.5)line(P(0,y,0),P(N,y,0),"rgba(80,40,20,.16)");
     for(let j=0;j<N*2;j++){const y=j*.5;for(let x=(j*1.37)%2.4+.3;x<N;x+=2.4)line(P(x,y,0),P(x,y+.5,0),"rgba(80,40,20,.16)")}}
   else if(room.fp==="tile"){for(let k=1;k<N;k++){line(P(k,0,0),P(k,N,0),"rgba(0,0,0,.1)");line(P(0,k,0),P(N,k,0),"rgba(0,0,0,.1)")}}
   else if(room.fp==="checker"){for(let a=0;a<N;a++)for(let b=0;b<N;b++)if((a+b)%2)poly([P(a,b,0),P(a+1,b,0),P(a+1,b+1,0),P(a,b+1,0)],shade(fl,-.08))}
   else if(room.fp==="carpet"){ctx.save();ctx.globalAlpha=.25;poly([P(0,0,0),P(N,0,0),P(N,N,0),P(0,N,0)],TONE);ctx.restore()}
+  // occlusione morbida del pavimento lungo le pareti e nell'angolo
+  {const g1=ctx.createLinearGradient(...P(0,N/2,0),...P(1.1,N/2,0));g1.addColorStop(0,"rgba(60,30,60,.2)");g1.addColorStop(1,"rgba(60,30,60,0)");poly([P(0,0,0),P(1.1,0,0),P(1.1,N,0),P(0,N,0)],g1);
+   const g2=ctx.createLinearGradient(...P(N/2,0,0),...P(N/2,1.1,0));g2.addColorStop(0,"rgba(60,30,60,.2)");g2.addColorStop(1,"rgba(60,30,60,0)");poly([P(0,0,0),P(N,0,0),P(N,1.1,0),P(0,1.1,0)],g2);
+   const c=P(0,0,0),g3=ctx.createRadialGradient(c[0],c[1],0,c[0],c[1],U*2.2);g3.addColorStop(0,"rgba(60,30,60,.16)");g3.addColorStop(1,"rgba(60,30,60,0)");poly([P(0,0,0),P(2.2,0,0),P(2.2,2.2,0),P(0,2.2,0)],g3);
+   const f=P(N*.62,N*.62,0),g4=ctx.createRadialGradient(f[0],f[1],0,f[0],f[1],U*N*.7);g4.addColorStop(0,"rgba(255,250,235,.10)");g4.addColorStop(1,"rgba(255,250,235,0)");poly([P(0,0,0),P(N,0,0),P(N,N,0),P(0,N,0)],g4)}
   for(const w of R.wall)if(w.t==="window"){
     const L=w.side==="L",a0=w.a0,a1=Math.min(w.a1,N-1),dd=2.6;
     poly(L?[P(.05,a0,0),P(.05,a1,0),P(dd,a1+1,0),P(dd,a0+1,0)]:[P(a0,.05,0),P(a1,.05,0),P(a1+1,dd,0),P(a0+1,dd,0)],"rgba(255,244,200,.34)")}
@@ -788,10 +1935,12 @@ function itemGlow(it){
   return null;
 }
 function drawItem(d){
-  const it=d.it,p=d.p;let sc=1;
-  if(it.popT){const q=(now-it.popT)/280;if(q>=0&&q<1)sc=1+.22*Math.sin(Math.PI*q);else if(q>=1)it.popT=0}
+  const it=d.it,p=d.p;let sc=1,sx=1,sy=1;
+  if(it.popT){const q=(now-it.popT)/420;if(q>=0&&q<1){const w=Math.sin(Math.PI*2*q)*(1-q);sy=1-.24*w;sx=1+.16*w;sc=1+.06*Math.sin(Math.PI*q)}else if(q>=1)it.popT=0}
   const sp=P(p.x+(it.plane==="L"?.01:0),p.y+(it.plane==="R"?.01:0),p.z);
+  if(sx!==1){ctx.save();ctx.translate(sp[0],sp[1]);ctx.scale(sx,sy);ctx.translate(-sp[0],-sp[1])}
   drawItemAt(it,sp[0],sp[1],it.plane,sc,itemGlow(it));
+  if(sx!==1)ctx.restore();
   if(it.key==="clock"){const pz=(R.puzzles||[]).find(q=>q.type==="clock");const hm=pz?(pz.solved?pz.answer:[pzState(pz).h,pzState(pz).m]):[10,10];
     const lift=it.plane==="top"?-it.M.eR.z0:0;drawClockHands(sp[0],sp[1],it.plane==="L"?"L":"R",sc*ITEM_K,hm[0],hm[1],lift)}
 }
@@ -885,11 +2034,11 @@ function sensiblePlace(it){
   return null;
 }
 function rotateItem(it){
-  if(it.M.wall){showToast(`${it.n}: si appende così`);SFX.tick();return}
+  if(it.M.wall){showToast(L(`${it.n}: si appende così`,`${it.n}: it hangs this way`));SFX.tick();return}
   it.rot=!it.rot;
   const s=it.slot;
   if(s&&s.surf){const q=nudge((px,py)=>spotOK(it,s.surf,px,py),it.x,it.y,.4);
-    if(!q){it.rot=!it.rot;showToast("Non c'è spazio per girarlo qui");SFX.wrong();return}s.x=it.x=q[0];s.y=it.y=q[1]}
+    if(!q){it.rot=!it.rot;showToast(L("Non c'è spazio per girarlo qui","No room to rotate it here"));SFX.wrong();return}s.x=it.x=q[0];s.y=it.y=q[1]}
   else if(it.state==="loose"){const[x,y]=freeSpot(it.x,it.y,it);it.x=x;it.y=y}
   it.popT=now;SFX.place();dirty=true;
 }
@@ -1029,19 +2178,19 @@ function addPiece(type){const C=catalogFor()[type];if(!C)return null;const nb=R.
   C.b(R,N/2-.5,N/2-.5);const boxes=R.boxes.slice(nb),pc={boxes,opens:R.opens.slice(no),id:R.pieces.length,added:type};
   boxes.forEach(b=>{b.pc=pc;b.c0=b.c});pc.opens.forEach(o=>{o.pc=pc;updOpen(o)});pieceInfo(pc);R.pieces.push(pc);return pc}
 function canRemove(pc){
-  for(const k in R.tags){const t=R.tags[k];if(pc.boxes.includes(t)||pc.opens.includes(t))return"Serve per un enigma: non si può togliere"}
+  for(const k in R.tags){const t=R.tags[k];if(pc.boxes.includes(t)||pc.opens.includes(t))return L("Serve per un enigma: non si può togliere","It's needed for a puzzle: it can't be removed")}
   const left=new Set(["floor","wall"]);R.surfs.forEach(sf=>{if(sf.box.pc!==pc)sf.pts.forEach(p=>left.add(p.kind))});R.slots.forEach(s=>{if(!(s.owner&&s.owner.pc===pc))left.add(s.kind)});
-  const need=items.find(i=>!i.part&&!i.ok.some(k=>left.has(k)));if(need)return`Senza questo mobile ${need.n} non avrebbe un posto`;return null}
+  const need=items.find(i=>!i.part&&!i.ok.some(k=>left.has(k)));if(need)returnL(`Senza questo mobile ${need.n} non avrebbe un posto`,`Without this piece, ${need.n} would have nowhere to go`);return null}
 function removePiece(pc){
   const its=pieceItems(pc).concat(items.filter(i=>i.slot&&i.slot.owner&&i.slot.owner.pc===pc));
   for(const it of its){if(it.slot)it.slot.item=null;it.slot=null;it.state="loose";it.plane="top";it.z=0;const[x,y]=freeSpot(it.x,it.y,it);it.x=x;it.y=y}
   R.boxes=R.boxes.filter(b=>b.pc!==pc);R.surfs=R.surfs.filter(sf=>sf.box.pc!==pc);R.slots=R.slots.filter(s=>!(s.owner&&s.owner.pc===pc));R.opens=R.opens.filter(o=>o.pc!==pc);pc.gone=true}
-function arrRemove(){const pc=ARR&&ARR.sel;if(!pc){showToast("Prima tocca un mobile");return}const why=canRemove(pc);if(why){showToast(why);SFX.wrong();return}
+function arrRemove(){const pc=ARR&&ARR.sel;if(!pc){showToast(L("Prima tocca un mobile","Tap a piece of furniture first"));return}const why=canRemove(pc);if(why){showToast(why);SFX.wrong();return}
   removePiece(pc);arrPush([pc.id,"del"]);ARR.sel=null;arrUI();updateCount();SFX.poof&&SFX.poof();dirty=true}
 function arrAddMenu(){const box=document.getElementById("arrAdd");if(!box)return;if(box.innerHTML){box.innerHTML="";return}
   const C=catalogFor();box.innerHTML=Object.entries(C).map(([k,c])=>`<button data-k="${k}">${c.n}</button>`).join("");
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const pc=addPiece(b.dataset.k);const off=autoPlace(pc);
-    if(!off){removePiece(pc);showToast("Non c'è spazio: togli o sposta qualcosa");SFX.wrong();return}
+    if(!off){removePiece(pc);showToast(L("Non c'è spazio: togli o sposta qualcosa","No room: remove or move something"));SFX.wrong();return}
     arrPush([-1,"+",b.dataset.k]);if(off[0]||off[1])arrPush([pc.id,"t",off[0],off[1]]);pieceInfo(pc);ARR.sel=pc;box.innerHTML="";tidyAfterArrange();arrUI();SFX.place();dirty=true})}
 function arrLog(){try{return JSON.parse(store("scatoloni-arr-"+ri)||"[]")}catch(e){return[]}}
 function arrSave(log){store("scatoloni-arr-"+ri,JSON.stringify(log))}
@@ -1087,14 +2236,14 @@ function turnPiece(pc){
 function rotateOp(pc){if(pc.opens.length){if(pc.noMirror)return null;mirrorPiece(pc);return"m"}
   if(pc.L||pc.Rw){mirrorPiece(pc);return"m"}turnPiece(pc);return"r"}
 function undoRot(pc,k){if(k==="m")mirrorPiece(pc);else for(let n=0;n<3;n++)turnPiece(pc)}
-function arrRotate(){const pc=ARR&&ARR.sel;if(!pc){showToast("Prima tocca un mobile");return}
-  const k=rotateOp(pc);if(!k){showToast("Questo mobile ha le ante: si può solo spostare");return}
-  const off=autoPlace(pc);if(!off){undoRot(pc,k);showToast("Non c'è spazio per girarlo: prova a spostarlo prima");SFX.wrong();dirty=true;return}
+function arrRotate(){const pc=ARR&&ARR.sel;if(!pc){showToast(L("Prima tocca un mobile","Tap a piece of furniture first"));return}
+  const k=rotateOp(pc);if(!k){showToast(L("Questo mobile ha le ante: si può solo spostare","This piece has doors: it can only be moved"));return}
+  const off=autoPlace(pc);if(!off){undoRot(pc,k);showToast(L("Non c'è spazio per girarlo: prova a spostarlo prima","No room to turn it: try moving it first"));SFX.wrong();dirty=true;return}
   arrPush([pc.id,k]);if(off[0]||off[1])arrPush([pc.id,"t",off[0],off[1]]);pieceInfo(pc);tidyAfterArrange();arrUI();SFX.place();dirty=true}
-function arrTint(){const pc=ARR&&ARR.sel;if(!pc){showToast("Prima tocca un mobile");return}tintPiece(pc);arrPush([pc.id,"c"]);SFX.tick();dirty=true}
+function arrTint(){const pc=ARR&&ARR.sel;if(!pc){showToast(L("Prima tocca un mobile","Tap a piece of furniture first"));return}tintPiece(pc);arrPush([pc.id,"c"]);SFX.tick();dirty=true}
 function arrReset(){arrSave([]);ARR.sel=null;const o=holder.querySelector(".overlay.side");if(o)o.remove();PANEL=0;loadRoom(ri,false);lookMenu()}
 function arrUI(){const el=document.getElementById("arrSel");if(!el)return;const pc=ARR&&ARR.sel;
-  el.textContent=pc?(pc.mounted?"Mensola: scorre lungo il muro":"Trascinalo dove vuoi: vicino al muro si attacca da solo")+(pc.noMirror?" · ha le ante, non si gira":""):"Tocca un mobile e trascinalo"}
+  el.textContent=pc?(pc.mounted?L("Mensola: scorre lungo il muro","Shelf: slides along the wall"):L("Trascinalo dove vuoi: vicino al muro si attacca da solo","Drag it anywhere: it snaps to the wall when close"))+(pc.noMirror?L(" · ha le ante, non si gira"," · has doors, can't be turned"):""):L("Tocca un mobile e trascinalo","Tap a piece of furniture and drag it")}
 function drawArrSel(){
   if(!ARR||!ARR.sel)return;const bb=unionBB(ARR.sel.boxes);if(!bb)return;const bad=ARR.drag&&ARR.drag.bad&&now-ARR.drag.bad<300;
   ctx.save();ctx.strokeStyle=bad?"#ff3b3b":`rgba(255,190,40,${.65+.35*Math.sin(now/150)})`;ctx.lineWidth=3;ctx.setLineDash([7,5]);
@@ -1374,7 +2523,7 @@ function rightAns(pz){const s=pzState(pz);
     case"tiles":return s.t.join("")===pz.answer.join("");case"melody":return s.seq.join()===pz.answer.join()}}
 function wrongAns(card,o){
   card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");SFX.wrong();
-  if(RULE.errs){errors++;updateStatus();showToast(`Sbagliato! Errori: ${errors}/${RULE.errs}`);if(errors>=RULE.errs){o.remove();setTimeout(()=>lose("errs"),200)}}
+  if(RULE.errs){errors++;updateStatus();showToast(L(`Sbagliato! Errori: ${errors}/${RULE.errs}`,`Wrong! Mistakes: ${errors}/${RULE.errs}`));if(errors>=RULE.errs){o.remove();setTimeout(()=>lose("errs"),200)}}
 }
 function pzAnchor(pz){
   let bb=null;if(pz.prop)bb=pz.bb;else if(pz.box)bb=R.tags[pz.box].bb;else if(pz.lock)bb=opBB(R.tags[pz.lock]);
@@ -1391,11 +2540,11 @@ function solvePuzzle(pz){
 }
 function openPuzzle(pz){
   timerOn=true;SFX.ui();const st=pzState(pz);
-  const o=overlay(`<div class="big">🧩</div><h2>${pz.title}</h2><p>${pz.desc}</p><div class="pzb"></div>`,[["Chiudi","",()=>{dirty=true}]]);
+  const o=overlay(`<div class="big">🧩</div><h2>${pz.title}</h2><p>${pz.desc}</p><div class="pzb"></div>`,[[L("Chiudi","Close"),"",()=>{dirty=true}]]);
   const box=o.querySelector(".pzb"),card=o.querySelector(".card");
   const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
   const test=()=>{if(rightAns(pz)){o.remove();solvePuzzle(pz)}else wrongAns(card,o)};
-  const tryB=()=>{const w=el("div","row2"),b=el("button","primary","Prova");b.onclick=test;w.appendChild(b);const cb=card.querySelector(":scope > button");if(cb){cb.style.margin="0";w.appendChild(cb)}box.appendChild(w)};
+  const tryB=()=>{const w=el("div","row2"),b=el("button","primary",L("Prova","Try"));b.onclick=test;w.appendChild(b);const cb=card.querySelector(":scope > button");if(cb){cb.style.margin="0";w.appendChild(cb)}box.appendChild(w)};
   if(pz.type==="code"){
     st.d.forEach((v,i)=>{const c=el("div","dig"),up=el("button","sm","▲"),sp=el("span",null,String(v)),dn=el("button","sm","▼");
       up.onclick=()=>{st.d[i]=(st.d[i]+1)%10;sp.textContent=st.d[i];SFX.tick()};dn.onclick=()=>{st.d[i]=(st.d[i]+9)%10;sp.textContent=st.d[i];SFX.tick()};
@@ -1403,7 +2552,7 @@ function openPuzzle(pz){
   }else if(pz.type==="bulbs"){
     st.c.forEach((v,i)=>{const b=el("button","bulb");const paint=()=>{b.style.background=st.c[i]?PCOL[st.c[i]]:"#e5e5e5";b.textContent=st.c[i]?"":"?"};paint();
       b.onclick=()=>{const L=pz.colors,k=st.c[i]?L.indexOf(st.c[i]):-1;st.c[i]=L[(k+1)%L.length];paint();SFX.tick();dirty=true};box.appendChild(b)});
-    box.appendChild(el("div","note w100","Tocca una lampadina per cambiarne il colore."));tryB();
+    box.appendChild(el("div","note w100",L("Tocca una lampadina per cambiarne il colore.","Tap a bulb to change its color.")));tryB();
   }else if(pz.type==="clock"){
     const cw=el("div","clockui w100");box.appendChild(cw);
     const drawC=()=>{const ah=((st.h%12)+st.m/60)/12*Math.PI*2,am=st.m/60*Math.PI*2;let t="";
@@ -1414,8 +2563,8 @@ function openPuzzle(pz){
         <div class="note">${st.h}:${String(st.m).padStart(2,"0")}</div>`};
     drawC();const mk=(t,fn)=>{const b=el("button","sm",t);b.onclick=()=>{fn();drawC();SFX.tick();dirty=true};return b};
     const r1=el("div","row2"),r2=el("div","row2");
-    r1.append(el("span","lbl2","Ore"),mk("−",()=>st.h=st.h===1?12:st.h-1),mk("+",()=>st.h=st.h%12+1));
-    r2.append(el("span","lbl2","Minuti"),mk("−",()=>st.m=(st.m+55)%60),mk("+",()=>st.m=(st.m+5)%60));box.append(r1,r2);tryB();
+    r1.append(el("span","lbl2",L("Ore","Hours")),mk("−",()=>st.h=st.h===1?12:st.h-1),mk("+",()=>st.h=st.h%12+1));
+    r2.append(el("span","lbl2",L("Minuti","Minutes")),mk("−",()=>st.m=(st.m+55)%60),mk("+",()=>st.m=(st.m+5)%60));box.append(r1,r2);tryB();
   }else if(pz.type==="dial"){
     pz.options.forEach(op=>{const b=el("button","opt",op);b.onclick=()=>{st.v=op;SFX.tick();test()};box.appendChild(b)});
   }else if(pz.type==="tiles"){
@@ -1489,16 +2638,26 @@ function saveLook(){store(lookKey(ri),JSON.stringify({wall:room.wall[0],wp:room.
 function lookMenu(after){
   const sw=(k,list)=>`<div class="sws" data-k="${k}">${list.map(c=>`<button class="sw${c?"":" none"}" data-v="${c}" style="background:${c||"#fff"}">${c?"":"✕"}</button>`).join("")}</div>`;
   const seg=(k,list)=>`<div class="seg" data-k="${k}">${list.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</div>`;
-  const LK=LOOKW[(ROOMS[ri]&&ROOMS[ri].w)||"casa"]||Object.assign({curL:"Tende"},LOOK);
-  const o=overlay(`<h2>🎨 Arreda la stanza</h2><div class="set">
-    <div class="row"><div class="lab">🛋 Mobili</div><div class="note" id="arrSel"></div>
-      <div class="seg"><button id="arrRot">↻ Ruota</button><button id="arrTint">🎨 Stile</button><button id="arrReset">↺ Com'era</button><button id="arrDel">🗑 Togli</button><button id="arrPlus">➕ Aggiungi</button></div><div class="seg" id="arrAdd"></div></div>
-    <div class="row"><div class="lab">Colore delle pareti</div>${sw("wall",LK.wall)}</div>
-    <div class="row"><div class="lab">Pareti</div>${seg("wp",LK.wp)}</div>
-    <div class="row"><div class="lab">Pavimento</div>${seg("fp",LK.fp)}${sw("floor",LK.floor)}</div>
+  const WW=(ROOMS[ri]&&ROOMS[ri].w)||"casa",LK0=LOOKW[WW]||Object.assign({curL:tr("Tende")},LOOK),LK=Object.assign({},LK0);
+  if(hasStyle()){const all=[LOOK,...Object.values(LOOKW)],okWp=v=>!((v==="panels"&&WW!=="spazio")||(v==="stone"&&WW!=="castello"));
+    const uc=(k,max)=>{const s=[...LK0[k]];for(const o of all)for(const c of(o[k]||[]))if(c&&!s.includes(c)&&s.length<max)s.push(c);return s};
+    const up=(k,f)=>{const s=[...LK0[k]];for(const o of all)for(const x of(o[k]||[]))if(f(x[0])&&!s.some(y=>y[0]===x[0]))s.push(x);return s};
+    LK.wall=uc("wall",18);LK.floor=uc("floor",14);if(LK0.cur.length)LK.cur=uc("cur",14);LK.wp=up("wp",okWp);LK.fp=up("fp",()=>true)}
+  const catRow=!STORE.on&&!hasStyle()?"":hasStyle()?`<div class="row"><div class="lab">🐱 ${L("Il gatto","The cat")}</div><div class="sws" data-cat>${CATCOL.map((c,i)=>`<button class="sw" data-c="${i}" style="background:linear-gradient(135deg,${c[0]} 55%,${c[1]} 55%)"></button>`).join("")}<button class="sw none" data-c="">✕</button></div></div>`:
+    `<div class="row"><button class="prem" id="premB"><span>✨ ${L("Stili di tutti i mondi + colori del gatto","Styles from every world + cat colors")}</span><span class="sp2">🔒 ${priceOf("style_pack")}</span></button></div>`;
+  const o=overlay(`<h2>🎨 ${L("Arreda la stanza","Decorate the room")}</h2><div class="set">
+    <div class="row"><div class="lab">🛋 ${L("Mobili","Furniture")}</div><div class="note" id="arrSel"></div>
+      <div class="seg"><button id="arrRot">↻ ${L("Ruota","Turn")}</button><button id="arrTint">🎨 ${L("Stile","Style")}</button><button id="arrReset">↺ ${L("Com'era","Reset")}</button><button id="arrDel">🗑 ${L("Togli","Remove")}</button><button id="arrPlus">➕ ${L("Aggiungi","Add")}</button></div><div class="seg" id="arrAdd"></div></div>
+    <div class="row"><div class="lab">${L("Colore delle pareti","Wall color")}</div>${sw("wall",LK.wall)}</div>
+    <div class="row"><div class="lab">${L("Pareti","Walls")}</div>${seg("wp",LK.wp)}</div>
+    <div class="row"><div class="lab">${L("Pavimento","Floor")}</div>${seg("fp",LK.fp)}${sw("floor",LK.floor)}</div>
     ${LK.cur.length?`<div class="row"><div class="lab">${LK.curL}</div>${sw("cur",LK.cur)}</div>`:""}
-    <div class="note">Trascina la stanza col dito per vederla meglio.</div></div>`,[["Fatto","primary",()=>{ARR=null;saveLook();dirty=true;after&&after()}]]);
+    ${catRow}
+    <div class="note">${L("Trascina la stanza col dito per vederla meglio.","Drag the room with your finger to see it better.")}</div></div>`,[[L("Fatto","Done"),"primary",()=>{ARR=null;saveLook();dirty=true;after&&after()}]]);
   ARR={sel:null,drag:null};arrUI();
+  {const cs=o.querySelector("[data-cat]");if(cs){const mark=()=>cs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.c===(store("boxtopia-cat")||"")));mark();
+    cs.querySelectorAll("button").forEach(b=>b.onclick=()=>{store("boxtopia-cat",b.dataset.c);mark();petCheer(3);SFX.tick();dirty=true})}
+   const pb=o.querySelector("#premB");if(pb)pb.onclick=()=>{SFX.ui();o.remove();PANEL=0;ARR=null;computeBase();shopMenu("style_pack",()=>lookMenu(after))}}
   o.querySelector("#arrRot").onclick=arrRotate;o.querySelector("#arrTint").onclick=arrTint;o.querySelector("#arrReset").onclick=arrReset;o.querySelector("#arrDel").onclick=arrRemove;o.querySelector("#arrPlus").onclick=arrAddMenu;
   o.classList.add("side");
   const card=o.querySelector(".card");const setPanel=w=>{PANEL=w;computeBase();cam={x:home.x,y:home.y,z:1};dirty=true};
@@ -1608,7 +2767,7 @@ function combine(a,b,rec){
   const[sx,sy]=freeSpot(base.z>.1?base.x+.7:base.x,base.z>.1?base.y+.7:base.y,it);it.x=sx;it.y=sy;
   it.anim={t0:now,dur:480,fx:base.x,fy:base.y,fz:base.z};it.popT=now+450;items.push(it);
   const q=P(base.x,base.y,base.z);puff(q[0],q[1]-10,12);sparkle(q[0],q[1]-24,12);SFX.win();
-  showToast(`✨ Ricomposto: ${it.n}!`);if(hint)hint=null;updateCount();dirty=true;check();
+  showToast(L(`✨ Ricomposto: ${it.n}!`,`✨ Put together: ${it.n}!`));if(hint)hint=null;updateCount();dirty=true;check();
 }
 
 // ================= Stile anime: forme morbide, ombre colorate a due toni, contorni colorati =================
@@ -1727,7 +2886,7 @@ function petTick(){if(!PET||!R)return;
 function petCheer(n=3){if(!PET)return;PET.happy=now;for(let i=0;i<n;i++)HEARTS.push({t:now+i*120,dx:(Math.random()-.5)*26,c:["#ff5d8f","#ffafcc","#ffd166"][i%3]})}
 function petEntry(){return PET?{kind:"pet",x:PET.x-.22,y:PET.y-.22,z:0,w:.44,d:.44,h:.7}:null}
 function drawPet(){
-  const p=PET,[bx,by]=P(p.x,p.y,0),col=PETCOL[(R&&R.world)||"casa"]||PETCOL.casa,C=celPal(col[0]),s=U*.55,walk=p.t0?Math.sin(now/90)*2:0,hop=p.happy&&now-p.happy<600?-Math.sin((now-p.happy)/600*Math.PI)*8:0;
+  const p=PET,[bx,by]=P(p.x,p.y,0),col=catColor()||PETCOL[(R&&R.world)||"casa"]||PETCOL.casa,C=celPal(col[0]),s=U*.55,walk=p.t0?Math.sin(now/90)*2:0,hop=p.happy&&now-p.happy<600?-Math.sin((now-p.happy)/600*Math.PI)*8:0;
   const y0=by+hop;ctx.save();ctx.lineJoin="round";ctx.lineCap="round";ctx.lineWidth=2;ctx.strokeStyle=C.line;
   ctx.beginPath();ctx.ellipse(bx,by+2,s*1.1,s*.4,0,0,7);ctx.fillStyle="rgba(70,35,110,.18)";ctx.fill();
   // coda
@@ -3115,6 +4274,12 @@ function topo(list){
     done[best]=true;out.push(list[best]);for(const j of adj[best])indeg[j]--}
   return out;
 }
+
+function convexHull(P0){const p=P0.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  up.pop();lo.pop();return lo.concat(up)}
+function inPoly(pt,h){let inside=false;for(let i=0,j=h.length-1;i<h.length;j=i++){const a=h[i],b=h[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
 // ================= Audio =================
 const SET=Object.assign({music:true,sfx:true,vol:.6,time:0,errs:0},(()=>{try{return JSON.parse(store("scatoloni-set")||"{}")}catch(e){return{}}})());
 function saveSet(){store("scatoloni-set",JSON.stringify(SET))}
@@ -3227,11 +4392,12 @@ function roomUnlocked(i){const w=worldOf(i),list=worldRooms(w),k=list.indexOf(i)
 function nextInWorld(i){const l=worldRooms(worldOf(i)),k=l.indexOf(i);return k>=0&&k<l.length-1?l[k+1]:-1}
 function startWorld(w){const l=worldRooms(w);const i=l.find(j=>roomUnlocked(j)&&!+(store("scatoloni-stars-"+j)||0));loadRoom(i!=null?i:l[0])}
 function applyWorld(w){const W=WORLDS[w]||WORLDS.casa;CHORDS=W.mus.ch;PENTA=W.mus.sc;document.body.dataset.world=w}
-function worldEnd(w){const W=WORLDS[w];overlay(`<div class="big">${W.ico}</div><h2>Fine: ${W.n}</h2><p>${W.end||ENDING}</p>`,[["Scegli un altro mondo","primary",worldMenu]])}
+function worldEnd(w){const W=WORLDS[w];overlay(`<div class="big">${W.ico}</div><h2>${L("Fine","The end")}: ${W.n}</h2><p>${W.end||tr(ENDING)}</p>`,[[L("Scegli un altro mondo","Pick another world"),"primary",worldMenu]])}
 function worldMenu(){
-  const o=overlay(`<h2>Scegli un mondo</h2><div class="worlds">${Object.entries(WORLDS).map(([k,W])=>{const l=worldRooms(k),done=l.filter(i=>+(store("scatoloni-stars-"+i)||0)>0).length;
-    return`<button data-w="${k}"><span class="wi">${W.ico}</span><b>${W.n}</b><small>${W.d}</small><small class="wp">${done}/${l.length} stanze</small></button>`}).join("")}</div>`,[["Chiudi","",()=>{}]]);
-  o.querySelectorAll(".worlds button").forEach(b=>b.onclick=()=>{o.remove();SFX.ui();if(MODE==="creative")roomsMenu(b.dataset.w);else startWorld(b.dataset.w)});
+  const o=overlay(`<h2>${L("Scegli un mondo","Pick a world")}</h2><div class="worlds">${Object.entries(WORLDS).map(([k,W])=>{const l=worldRooms(k),done=l.filter(i=>+(store("scatoloni-stars-"+i)||0)>0).length;
+    return`<button data-w="${k}"><span class="wi">${W.ico}</span><b>${W.n}</b><small>${W.d}</small><small class="wp">${ownsWorld(k)?`${done}/${l.length} ${L("stanze","rooms")}`:`🔒 ${priceOf("world_"+k)}`}</small></button>`}).join("")}</div>`,[[L("Chiudi","Close"),"",()=>{}]].concat(STORE.on?[["🛒 "+L("Negozio","Shop"),"",()=>shopMenu(null,worldMenu)]]:[]));
+  o.querySelectorAll(".worlds button").forEach(b=>{if(!ownsWorld(b.dataset.w))b.classList.add("locked")});
+  o.querySelectorAll(".worlds button").forEach(b=>b.onclick=()=>{o.remove();SFX.ui();if(!ownsWorld(b.dataset.w)){shopMenu(b.dataset.w,worldMenu);return}if(MODE==="creative")roomsMenu(b.dataset.w);else startWorld(b.dataset.w)});
 }
 // ---- meccaniche speciali ----
 let TORCH=null;
@@ -3256,7 +4422,7 @@ function worldTick(){
   if(!R||R.world!=="horror"||finished||paused())return;
   if(!poltT)poltT=now+25000+Math.random()*20000;
   if(now>poltT){poltT=now+30000+Math.random()*30000;const c=items.filter(i=>i.state==="slot"&&!i.slot.cont);if(!c.length)return;
-    const it=c[Math.floor(Math.random()*c.length)];it.popT=now;it.flash=now;SFX.creak&&SFX.creak();showToast(["Hai sentito anche tu?","Qualcosa si è mosso…","Un sussurro dal corridoio…"][Math.floor(Math.random()*3)]);dirty=true}
+    const it=c[Math.floor(Math.random()*c.length)];it.popT=now;it.flash=now;SFX.creak&&SFX.creak();showToast((LANG==="en"?["Did you hear that too?","Something moved…","A whisper from the hallway…"]:["Hai sentito anche tu?","Qualcosa si è mosso…","Un sussurro dal corridoio…"])[Math.floor(Math.random()*3)]);dirty=true}
 }
 // oggetti maledetti: nella villa, se li metti dove non vogliono, tornano indietro da soli
 function cursedReject(it,t){return R&&R.world==="horror"&&it.cursed&&t&&!allowed(it,t)}
@@ -3270,13 +4436,122 @@ ROOMS.forEach(r=>{
     r.wall=r.name==="La torre del mago"?["#7a6e9a","#6b5f8a"]:r.name==="La camera della principessa"?["#e8cfd6","#dcc0c8"]:["#cfc6b8","#c2b8a9"];
     if(r.fp==="stone")r.floor=r.name==="La torre del mago"?"#8d7b9a":"#b5aa9a"}
 });
+// ================= Negozio (Google Play Billing via Digital Goods API) =================
+// Attivo solo dentro l'app Android scaricata dal Play Store (Trusted Web Activity).
+// Nel browser e su iPhone tutto resta gratis. Per provarlo sul web: aggiungi ?store=test all'indirizzo.
+const BILLING_API=""; // URL del Cloudflare Worker che verifica e conferma gli acquisti, es. "https://boxtopia-billing.tuonome.workers.dev"
+const SKUS={
+  worlds_all:{t:"bundle",def:"3,99 €",ico:"🌈"},
+  world_ospedale:{t:"world",w:"ospedale",def:"0,99 €"},
+  world_horror:{t:"world",w:"horror",def:"0,99 €"},
+  world_spazio:{t:"world",w:"spazio",def:"0,99 €"},
+  world_castello:{t:"world",w:"castello",def:"0,99 €"},
+  world_pasticceria:{t:"world",w:"pasticceria",def:"0,99 €"},
+  style_pack:{t:"style",def:"1,99 €",ico:"✨"},
+  hints_10:{t:"hints",n:10,def:"0,99 €",ico:"💡"},
+  hints_30:{t:"hints",n:30,def:"1,99 €",ico:"💡"}
+};
+const CATCOL=[["#ffb26b","#fff1e0"],["#ffffff","#ffd6e0"],["#2b2538","#4a3f66"],["#9e9e9e","#e0e0e0"],["#c9b8ff","#f2ecff"],["#ffd166","#fff6d6"],["#8ecae6","#e3f4fb"],["#ff8fab","#ffe3ec"]];
+const STORE={on:false,test:false,svc:null,prices:{},busy:false,
+  own:new Set((()=>{try{return JSON.parse(store("boxtopia-own")||"[]")}catch(e){return[]}})()),
+  hints:+(store("boxtopia-hints")||0)};
+function storeSave(){store("boxtopia-own",JSON.stringify([...STORE.own]));store("boxtopia-hints",String(STORE.hints))}
+function priceOf(sku){return STORE.prices[sku]||SKUS[sku].def}
+function ownsWorld(w){return!STORE.on||w==="casa"||STORE.own.has("worlds_all")||STORE.own.has("world_"+w)}
+function hasStyle(){return!STORE.on||STORE.own.has("style_pack")}
+function catColor(){if(!hasStyle())return null;const k=store("boxtopia-cat");return k!=null&&CATCOL[+k]?CATCOL[+k]:null}
+function grant(sku){const s=SKUS[sku];if(!s)return;if(s.t==="hints")STORE.hints+=s.n;else STORE.own.add(sku);storeSave()}
+async function storeInit(){
+  STORE.test=/[?&]store=test\b/.test(location.search);
+  if(STORE.test){STORE.on=true}
+  else if("getDigitalGoodsService" in window){
+    try{STORE.svc=await window.getDigitalGoodsService("https://play.google.com/billing");STORE.on=!!STORE.svc}catch(e){STORE.on=false}
+  }
+  if(!STORE.on)return;
+  if(store("boxtopia-gift")!=="1"){STORE.hints+=5;store("boxtopia-gift","1");storeSave()}
+  if(STORE.svc){
+    try{const fmt=p=>new Intl.NumberFormat(navigator.language,{style:"currency",currency:p.currency}).format(p.value);
+      for(const d of await STORE.svc.getDetails(Object.keys(SKUS)))STORE.prices[d.itemId]=fmt(d.price)}catch(e){}
+    storeRestore(true)}
+  updHintBadge();
+}
+async function verifyPurchase(sku,token){
+  if(!BILLING_API)return false;
+  try{const r=await fetch(BILLING_API.replace(/\/$/,"")+"/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sku,token})});
+    if(!r.ok)return false;const j=await r.json();return!!j.ok}catch(e){return false}
+}
+async function storeRestore(silent){
+  if(STORE.test){if(!silent)showToast(L("Acquisti ripristinati (prova)","Purchases restored (test)"));return}
+  if(!STORE.svc)return;
+  try{const list=await STORE.svc.listPurchases();let n=0;
+    for(const p of list){const s=SKUS[p.itemId];if(!s)continue;
+      if(s.t==="hints"){if(await verifyPurchase(p.itemId,p.purchaseToken)){grant(p.itemId);try{await STORE.svc.consume(p.purchaseToken)}catch(e){}n++}}
+      else{if(!STORE.own.has(p.itemId)){await verifyPurchase(p.itemId,p.purchaseToken);grant(p.itemId);n++}}}
+    if(!silent)showToast(n?L("Acquisti ripristinati ✔","Purchases restored ✔"):L("Nessun acquisto da ripristinare","No purchases to restore"));
+    updHintBadge();
+  }catch(e){if(!silent)showToast(L("Negozio non raggiungibile, riprova più tardi","Store unavailable, try again later"))}
+}
+async function buy(sku,after){
+  if(STORE.busy)return;STORE.busy=true;
+  try{
+    if(STORE.test){await new Promise(r=>setTimeout(r,500));grant(sku);thanks(sku);after&&after();return}
+    if(!BILLING_API){showToast(L("Negozio non ancora configurato","Store not configured yet"));return}
+    const req=new PaymentRequest([{supportedMethods:"https://play.google.com/billing",data:{sku}}],{total:{label:"Total",amount:{currency:"EUR",value:"0"}}});
+    let res;try{res=await req.show()}catch(e){if(e&&e.name!=="AbortError")showToast(L("Acquisto non riuscito","Purchase failed"));return}
+    const token=res.details&&res.details.purchaseToken;
+    if(token&&await verifyPurchase(sku,token)){
+      if(SKUS[sku].t==="hints"){try{await STORE.svc.consume(token)}catch(e){}}
+      await res.complete("success");grant(sku);thanks(sku);after&&after();
+    }else{await res.complete("fail");showToast(L("Non sono riuscito a confermare l'acquisto. Usa «Ripristina acquisti» tra poco.","Couldn't confirm the purchase. Try «Restore purchases» in a moment."))}
+  }finally{STORE.busy=false;updHintBadge()}
+}
+function skuName(sku){const s=SKUS[sku];
+  if(s.t==="world")return WORLDS[s.w].n;
+  if(s.t==="bundle")return L("Tutti i mondi","All worlds");
+  if(s.t==="style")return L("Pacchetto stile","Style pack");
+  return L(`${s.n} suggerimenti`,`${s.n} hints`)}
+function thanks(sku){SFX.win();const c=P(N/2,N/2,1);confetti(c[0],c[1]-60,60);showToast(L(`Grazie! ${skuName(sku)} è tuo ♥`,`Thank you! ${skuName(sku)} is yours ♥`))}
+function shopMenu(focus,after){
+  if(!STORE.on)return;
+  const owned=sku=>SKUS[sku].t!=="hints"&&(STORE.own.has(sku)||(SKUS[sku].t==="world"&&STORE.own.has("worlds_all")));
+  const card=(sku,ico,title,desc,extra="")=>`<button class="shopi${owned(sku)?" own":""}${focus&&(focus===sku||SKUS[sku].w===focus)?" focus":""}" data-sku="${sku}" ${owned(sku)?"disabled":""}>
+    <span class="si">${ico}</span><span class="st"><b>${title}</b><small>${desc}</small></span><span class="sp2">${owned(sku)?"✔":priceOf(sku)}</span>${extra}</button>`;
+  const worlds=Object.keys(SKUS).filter(k=>SKUS[k].t==="world").map(k=>{const W=WORLDS[SKUS[k].w];return card(k,W.ico,W.n,`${worldRooms(SKUS[k].w).length} ${L("stanze","rooms")}`)}).join("");
+  const o=overlay(`<h2>🛒 ${L("Negozio","Shop")}</h2>${STORE.test?`<div class="note testb">${L("Modalità prova: nessun pagamento reale","Test mode: no real payments")}</div>`:""}
+    <div class="shop">
+    ${card("worlds_all","🌈",L("Tutti i mondi","All worlds"),L("Ospedale, Villa, Astronave, Castello e Pasticceria: 31 stanze","Hospital, Manor, Spaceship, Castle and Bakery: 31 rooms"),`<i class="deal">${L("Conviene","Best value")}</i>`)}
+    ${worlds}
+    ${card("style_pack","✨",L("Pacchetto stile","Style pack"),L("Pareti e pavimenti di tutti i mondi in ogni stanza, e 8 colori per il gatto","Walls and floors from every world in any room, plus 8 cat colors"))}
+    ${card("hints_10","💡",L("10 suggerimenti","10 hints"),L("Ogni stanza ne regala già 3","Every room already gives you 3 free"))}
+    ${card("hints_30","💡",L("30 suggerimenti","30 hints"),L(`Ne hai ${STORE.hints}`,`You have ${STORE.hints}`))}
+    </div>`,[[L("Ripristina acquisti","Restore purchases"),"",()=>storeRestore(false)],[L("Chiudi","Close"),"primary",()=>{after&&after()}]]);
+  o.classList.add("shopov");
+  o.querySelectorAll(".shopi").forEach(b=>b.onclick=()=>{if(b.disabled)return;SFX.ui();const sku=b.dataset.sku;o.remove();buy(sku,()=>{after?after():null})});
+  const f=o.querySelector(".shopi.focus");if(f)setTimeout(()=>f.scrollIntoView({block:"center"}),50);
+}
+// ---- suggerimenti: 3 gratis per stanza, poi i crediti ----
+function hintsLeft(){return(R&&R.freeHints||0)+STORE.hints}
+function hintGate(){
+  if(!STORE.on||MODE==="creative"||finished)return true;
+  if(hintsLeft()>0)return true;
+  overlay(`<div class="big">💡</div><h2>${L("Suggerimenti finiti","Out of hints")}</h2><p>${L("Hai usato i 3 suggerimenti gratis di questa stanza.","You've used this room's 3 free hints.")}</p>`,
+    [[L("10 suggerimenti","10 hints")+" · "+priceOf("hints_10"),"primary",()=>buy("hints_10")],[L("Negozio","Shop"),"",()=>shopMenu("hints_10")],[L("Chiudi","Close"),"",()=>{}]]);
+  return false;
+}
+function hintSpend(){if(!STORE.on||MODE==="creative")return;if(R.freeHints>0)R.freeHints--;else if(STORE.hints>0){STORE.hints--;storeSave()}updHintBadge()}
+function updHintBadge(){const b=document.getElementById("hintB");if(!b)return;let s=b.querySelector(".hb");
+  if(!STORE.on||MODE==="creative"){if(s)s.remove();return}
+  if(!s){s=document.createElement("span");s.className="hb";b.appendChild(s)}s.textContent=hintsLeft();
+  const sb=document.getElementById("shopB");if(sb)sb.style.display="flex"}
 
+let ROOM_T0=-1e9;
 function draw(){
   if(!TONE){TONE=mkPattern("rgba(60,35,55,.22)",5,1.05);BGDOT=mkPattern("rgba(255,255,255,.18)",16,2.2)}
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const BG=(WORLDS[(R&&R.world)||"casa"]||WORLDS.casa).bg,g=ctx.createLinearGradient(0,0,VW,VH);g.addColorStop(0,BG[0]);g.addColorStop(.55,BG[1]);g.addColorStop(1,BG[2]);
   ctx.fillStyle=g;ctx.fillRect(0,0,VW,VH);drawBackdrop();
-  const zz=Z();ctx.setTransform(dpr*zz,0,0,dpr*zz,dpr*(VW/2+SHIFT-cam.x*zz),dpr*(VH/2-cam.y*zz));
+  const zz=Z();const rq=Math.min(1,(now-ROOM_T0)/650),re=rq>=1?1:1+2.2*Math.pow(rq-1,3)+1.2*Math.pow(rq-1,2),dropY=(1-re)*-90;
+  ctx.setTransform(dpr*zz,0,0,dpr*zz,dpr*(VW/2+SHIFT-cam.x*zz),dpr*(VH/2-cam.y*zz+dropY));if(rq<1)ctx.globalAlpha=Math.min(1,rq*2.2);
   drawShell();drawWallDecals();drawFloorDecals();
   cartons=cartons.filter(c=>!(c.vanish&&now>c.vanish+340));
   const list=[...(R.world==="spazio"?R.boxes.filter(b=>!b.win):R.boxes),...(ARR?[]:cartons)];
@@ -3297,8 +4572,14 @@ function draw(){
   for(const o of order){if(o.kind==="item")drawItem(o);else if(o.kind==="carton")drawCarton(o);else if(o.kind==="pet")drawPet();else if(o.kind==="door"){drawDoor(o);o.bb=bboxOf(o)}else drawBox(o)}
   lastOrder=order;
   // oggetti coperti dai mobili: si vedono in trasparenza (e si possono prendere toccandoli)
-  for(const o of order){if(o.kind!=="item")continue;const it=o.it,s=it.slot;if(s&&s.owner&&s.owner.type==="door"&&s.owner.p<.5)continue;
-    const p=o.p,sp=P(p.x+(it.plane==="L"?.01:0),p.y+(it.plane==="R"?.01:0),p.z);ctx.save();ctx.globalAlpha=.32;drawItemAt(it,sp[0],sp[1],it.plane,1,null,1);ctx.restore()}
+  // solo gli oggetti davvero nascosti da un mobile davanti (non da altri oggetti) si vedono in trasparenza
+  const hulls=new Map();const hullOf=o=>{if(hulls.has(o))return hulls.get(o);const pts=[];for(const X of[o.x,o.x+o.w])for(const Y of[o.y,o.y+o.d])for(const Z of[o.z,o.z+o.h])pts.push(P(X,Y,Z));const h=convexHull(pts);hulls.set(o,h);return h};
+  for(let oi=0;oi<order.length;oi++){const o=order[oi];if(o.kind!=="item")continue;const it=o.it,s=it.slot;if(!it.rect||(s&&s.owner&&s.owner.type==="door"&&s.owner.p<.5))continue;
+    const r=it.rect,smp=[];for(const fx of[.3,.5,.7])for(const fy of[.35,.6,.85])smp.push([r[0]+r[2]*fx,r[1]+r[3]*fy]);
+    let hid=0;for(let j=oi+1;j<order.length&&hid<5;j++){const q=order[j];if(q.kind==="item"||q.kind==="pet"||q.kind==="carton")continue;const bb=q.bb||bboxOf(q);if(bb[2]<r[0]||bb[0]>r[0]+r[2]||bb[3]<r[1]||bb[1]>r[1]+r[3])continue;
+      const h=hullOf(q);for(const pt of smp)if(!pt.hit&&inPoly(pt,h)){pt.hit=1;hid++}}
+    if(hid<5)continue;
+    const p=o.p,sp=P(p.x+(it.plane==="L"?.01:0),p.y+(it.plane==="R"?.01:0),p.z);ctx.save();ctx.globalAlpha=.4;drawItemAt(it,sp[0],sp[1],it.plane,1,null,1);ctx.restore()}
   if(hint&&hint.slot&&!hint.slot.cont)drawMark({...hint.slot,cap:Math.max(30,hint.it?hint.it.s:30),item:null});
   if(hint&&hint.op){const bb=opBB(hint.op);if(bb){const a=.5+.5*Math.sin(now/120);ctx.save();ctx.strokeStyle=`rgba(255,200,60,${a})`;ctx.lineWidth=4;ctx.setLineDash([8,6]);
     ctx.beginPath();ctx.roundRect?ctx.roundRect(bb[0]-6,bb[1]-6,bb[2]-bb[0]+12,bb[3]-bb[1]+12,10):ctx.rect(bb[0]-6,bb[1]-6,bb[2]-bb[0]+12,bb[3]-bb[1]+12);ctx.stroke();ctx.restore()}}
@@ -3310,10 +4591,11 @@ function draw(){
   drawArrSel();
   drawFX();
   drawWarmth();
+  ctx.globalAlpha=1;
   drawWorldFX();
 }
 function opMoving(){return R&&R.opens.some(o=>o.p!==o.target)}
-function animating(){return!!PET||worldAnimating()||(ARR&&ARR.sel)||drag||hint||pinch||FX.length||opMoving()||items.some(i=>i.anim||i.popT||(i.flash&&now-i.flash<700))||cartons.some(c=>c.vanish||c.busy||(c.open!=null&&now-c.open<400)||(c.bump&&now-c.bump<280))}
+function animating(){return now-ROOM_T0<700||!!PET||worldAnimating()||(ARR&&ARR.sel)||drag||hint||pinch||FX.length||opMoving()||items.some(i=>i.anim||i.popT||(i.flash&&now-i.flash<700))||cartons.some(c=>c.vanish||c.busy||(c.open!=null&&now-c.open<400)||(c.bump&&now-c.bump<280))}
 function paused(){return document.hidden||!!holder.querySelector(".overlay")}
 let lastT=0,lastStat=0;
 function frame(t){
@@ -3394,7 +4676,7 @@ cv.addEventListener("pointerdown",e=>{
   const p=toWorld(s);
   if(ARR){if(arrDown(p)){cv.setPointerCapture(e.pointerId);return}}
   else if(!finished){
-    if(pickPet(p)){petCheer(5);SFX.meow&&SFX.meow();showToast(["Miao!","Purr purr…","Miao? ♥"][Math.floor(Math.random()*3)]);dirty=true;return}
+    if(pickPet(p)){petCheer(5);SFX.meow&&SFX.meow();showToast((LANG==="en"?["Meow!","Purr purr…","Meow? ♥"]:["Miao!","Purr purr…","Miao? ♥"])[Math.floor(Math.random()*3)]);dirty=true;return}
     const it=pickItem(p);
     if(it){timerOn=true;cv.setPointerCapture(e.pointerId);
       const r=it.rect,bx=it.plane==="top"&&it.sb?it.sb[0]:r[0]+r[2]/2,by=it.plane==="top"&&it.sb?it.sb[1]:r[1]+r[3]*.5+it.s*.5;
@@ -3440,7 +4722,7 @@ document.getElementById("zFit").onclick=()=>{cam.z=1;cam.x=home.x;cam.y=home.y;c
 function endDrag(){
   if(!drag)return;const it=drag.it,t=drag.target;
   if(drag.combo){const{o,rec}=drag.combo;drag=null;combine(it,o,rec);return}
-  if(it.part&&(R.partDrop=(R.partDrop||0)+1)<=3)showToast(`${it.n}: sembra incompleto… uniscilo a un altro pezzo`);
+  if(it.part&&(R.partDrop=(R.partDrop||0)+1)<=3)showToast(L(`${it.n}: sembra incompleto… uniscilo a un altro pezzo`,`${it.n}: looks incomplete… combine it with another piece`));
   const floorDrop=t&&t.surf===FLOOR&&!allowed(it,t);
   if(floorDrop){Object.assign(it,{state:"loose",slot:null,x:t.x,y:t.y,z:0,plane:"top"});SFX.drop();if(hint&&hint.it===it)hint=null;drag=null;dirty=true;check();return}
   if(cursedReject(it,t)){
@@ -3448,18 +4730,18 @@ function endDrag(){
     const[sx,sy]=freeSpot(clamp(t.x,.6,N-.6)+.7,clamp(t.y,.6,N-.6)+.7,it);
     Object.assign(it,{state:"loose",slot:null,x:sx,y:sy,z:0,plane:"top",bad:false});
     it.anim={t0:now,dur:520,fx:t.plane==="L"?.3:t.x,fy:t.plane==="R"?.3:t.y,fz:t.z};
-    showToast(`${it.n} non vuole stare lì… e torna giù da solo`);drag=null;dirty=true;updateCount();if(RULE.errs&&errors>=RULE.errs)lose("Troppi errori");return}
+    showToast(L(`${it.n} non vuole stare lì… e torna giù da solo`,`${it.n} doesn't want to stay there… and drops back down by itself`));drag=null;dirty=true;updateCount();if(RULE.errs&&errors>=RULE.errs)lose("Troppi errori");return}
   if(t&&RULE.errs&&!allowed(it,t)){
     errors++;it.flash=now;SFX.wrong();
     const[sx,sy]=freeSpot(clamp(t.x,.6,N-.6)+.7,clamp(t.y,.6,N-.6)+.7,it);
     Object.assign(it,{state:"loose",slot:null,x:sx,y:sy,z:0,plane:"top",bad:false});
     it.anim={t0:now,dur:380,fx:t.plane==="L"?.3:t.x,fy:t.plane==="R"?.3:t.y,fz:t.z};
-    showToast(`Lì non ha senso! Errori: ${errors}/${RULE.errs}`);
+    showToast(L(`Lì non ha senso! Errori: ${errors}/${RULE.errs}`,`That doesn't belong there! Mistakes: ${errors}/${RULE.errs}`));
     drag=null;dirty=true;updateStatus();updateCount();
     if(errors>=RULE.errs)setTimeout(()=>lose("errs"),450);
     return;
   }
-  if(t){const s=t.cont?t:Object.assign({},t);it.state="slot";it.slot=s;s.item=it;it.x=s.x;it.y=s.y;it.z=s.z;it.plane=s.plane;it.popT=now;SFX.place();if(allowed(it,s))petCheer(2);
+  if(t){const s=t.cont?t:Object.assign({},t);it.state="slot";it.slot=s;s.item=it;it.x=s.x;it.y=s.y;it.z=s.z;it.plane=s.plane;it.popT=now;SFX.place();if(allowed(it,s)){petCheer(2);const rp=P(s.x,s.y,s.z||0);if(it.plane==="top"||!it.plane)ring(rp[0],rp[1],"#ffffff")}
     const q=P(t.x,t.y,t.z);sparkle(q[0],q[1]-it.s*.6,4)}
   else{const[fx,fy]=inv(drag.bx,drag.by);
     if(fx>-.2&&fy>-.2&&fx<N+.2&&fy<N+.2){const[sx,sy]=freeSpot(fx,fy,it);it.state="loose";it.x=sx;it.y=sy;it.z=0;it.plane="top";SFX.drop()}
@@ -3485,48 +4767,50 @@ function updateStatus(){
 }
 function lose(kind){
   if(finished)return;finished=true;drag=null;hint=null;SFX.lose();updateStatus();
-  overlay(`<div class="big">${kind==="time"?"⏰":"💥"}</div><h2>${kind==="time"?"Tempo scaduto":"Troppi errori"}</h2><p>${kind==="time"?"La stanza non è finita in tempo.":"Hai raggiunto il numero massimo di errori."} Riprova!</p>`,
-    [["Riprova la stanza","primary",()=>loadRoom(ri,false)],["Impostazioni","",()=>settingsMenu(()=>loadRoom(ri,false))]]);
+  overlay(`<div class="big">${kind==="time"?"⏰":"💥"}</div><h2>${kind==="time"?L("Tempo scaduto","Time's up"):L("Troppi errori","Too many mistakes")}</h2><p>${kind==="time"?L("La stanza non è finita in tempo.","The room wasn't finished in time."):L("Hai raggiunto il numero massimo di errori.","You reached the maximum number of mistakes.")} ${L("Riprova!","Try again!")}</p>`,
+    [[L("Riprova la stanza","Retry the room"),"primary",()=>loadRoom(ri,false)],[L("Impostazioni","Settings"),"",()=>settingsMenu(()=>loadRoom(ri,false))]]);
 }
 function win(){
   SFX.win();const h=harmony(),best=+(store("scatoloni-stars-"+ri)||0);if(h.stars>best)store("scatoloni-stars-"+ri,String(h.stars));
-  if(R.improve&&h.stars<=R.improve){finished=false;showNext(true);showToast(`⭐ ${starStr(h.stars)} · ${h.n}/${h.tot} tocchi di armonia · premi Avanti ▶ quando vuoi`);return}
+  if(R.improve&&h.stars<=R.improve){finished=false;showNext(true);showToast(L(`⭐ ${starStr(h.stars)} · ${h.n}/${h.tot} tocchi di armonia · premi Avanti ▶ quando vuoi`,`⭐ ${starStr(h.stars)} · ${h.n}/${h.tot} harmony touches · press Next ▶ whenever you like`));return}
   R.improve=0;
-  const extra=(RULE.time?`Tempo rimasto: ${fmtTime(timeLeft)}`:"")+(RULE.time&&RULE.errs?" · ":"")+(RULE.errs?`Errori: ${errors}/${RULE.errs}`:"");
+  const extra=(RULE.time?L(`Tempo rimasto: ${fmtTime(timeLeft)}`,`Time left: ${fmtTime(timeLeft)}`):"")+(RULE.time&&RULE.errs?" · ":"")+(RULE.errs?L(`Errori: ${errors}/${RULE.errs}`,`Mistakes: ${errors}/${RULE.errs}`):"");
   const list=h.tot?`<div class="harm">${h.list.map(r=>`<div class="${r.ok?"ok":""}">${r.ok?"✔":"○"} ${r.t}</div>`).join("")}</div>`:"";
-  const stars=R.creative?"":`<div class="stars">${starStr(h.stars)}</div>`;
+  const stars=R.creative?"":`<div class="stars">${[0,1,2].map(k=>`<i class="${k<h.stars?"":"off"}">★</i>`).join("")}</div>`;
   const last=ri>=ROOMS.length-1;
-  const nx=nextInWorld(ri),btn=R.creative?[["Scegli un'altra stanza","primary",()=>roomsMenu()]]:[[nx<0?"Fine":"Prossima stanza","primary",()=>nx<0?(R.world==="casa"?theEnd():worldEnd(R.world)):loadRoom(nx)]];
-  if(h.stars<3&&!R.creative)btn.push(["Migliora le stelle","",()=>{finished=false;R.improve=h.stars;showNext(true);dirty=true;showToast("Sposta gli oggetti per dare più armonia. Quando vuoi, premi Avanti ▶")}]);
-  overlay(`<div class="big">✨</div><h2>${room.name}: tutto a posto!</h2>${stars}${R.creative?"<p>Arredata come piace a te.</p>":list}${extra?`<p class="how">${extra}</p>`:""}`,btn);
+  const nx=nextInWorld(ri),btn=R.creative?[[L("Scegli un'altra stanza","Pick another room"),"primary",()=>roomsMenu()]]:[[nx<0?L("Fine","The end"):L("Prossima stanza","Next room"),"primary",()=>nx<0?(R.world==="casa"?theEnd():worldEnd(R.world)):loadRoom(nx)]];
+  if(h.stars<3&&!R.creative)btn.push([L("Migliora le stelle","Improve the stars"),"",()=>{finished=false;R.improve=h.stars;showNext(true);dirty=true;showToast(L("Sposta gli oggetti per dare più armonia. Quando vuoi, premi Avanti ▶","Move things around for more harmony. Press Next ▶ whenever you like"))}]);
+  overlay(`<div class="big">✨</div><h2>${room.name}: ${L("tutto a posto!","all set!")}</h2>${stars}${R.creative?`<p>${L("Arredata come piace a te.","Decorated just the way you like.")}</p>`:list}${extra?`<p class="how">${extra}</p>`:""}`,btn);
 }
 function goNext(){const nx=nextInWorld(ri);if(nx<0){if(R.world==="casa")theEnd();else worldEnd(R.world)}else loadRoom(nx)}
 function showNext(v){const b=document.getElementById("nextB");if(b)b.style.display=v?"flex":"none"}
 document.getElementById("nextB").onclick=()=>{SFX.ui();goNext()};
-function theEnd(){overlay(`<div class="big">🧸</div><h2>Fine</h2><p>${ENDING}</p>`,[["Scegli un altro mondo","primary",worldMenu],["Rigioca la casa","",()=>loadRoom(0)]])}
+function theEnd(){overlay(`<div class="big">🧸</div><h2>${L("Fine","The end")}</h2><p>${tr(ENDING)}</p>`,[[L("Scegli un altro mondo","Pick another world"),"primary",worldMenu],[L("Rigioca la casa","Replay Home"),"",()=>loadRoom(0)]])}
 function roomsMenu(W){
   W=W||(room&&room.w)||"casa";
-  const o=overlay(`<h2>Stanze</h2><div class="seg mode"><button data-m="story">📖 Storia</button><button data-m="creative">🎨 Creativa</button></div>
-    <div class="note">${MODE==="creative"?"Creativa: arreda come vuoi qualunque stanza già sbloccata, senza tempo, errori o stelle.":"Storia: stanze in ordine, con le stelle dell'armonia."}</div><div class="seg wtabs">${Object.entries(WORLDS).map(([k,v])=>`<button data-w="${k}">${v.ico} ${v.n}</button>`).join("")}</div><div class="rooms"></div>`,[["Chiudi","",()=>{}]]);
+  const o=overlay(`<h2>${L("Stanze","Rooms")}</h2><div class="seg mode"><button data-m="story">📖 ${L("Storia","Story")}</button><button data-m="creative">🎨 ${L("Creativa","Creative")}</button></div>
+    <div class="note">${MODE==="creative"?L("Creativa: arreda come vuoi qualunque stanza già sbloccata, senza tempo, errori o stelle.","Creative: decorate any unlocked room however you like, with no timer, mistakes or stars."):L("Storia: stanze in ordine, con le stelle dell'armonia.","Story: rooms in order, with harmony stars.")}</div><div class="seg wtabs">${Object.entries(WORLDS).map(([k,v])=>`<button data-w="${k}">${v.ico} ${v.n}</button>`).join("")}</div><div class="rooms"></div>`,[[L("Chiudi","Close"),"",()=>{}]]);
   o.querySelectorAll(".wtabs button").forEach(b=>{b.classList.toggle("on",b.dataset.w===W);b.onclick=()=>{SFX.ui();o.remove();roomsMenu(b.dataset.w)}});
   o.querySelectorAll(".mode button").forEach(b=>{b.classList.toggle("on",b.dataset.m===MODE);b.onclick=()=>{MODE=b.dataset.m;store("scatoloni-mode",MODE);SFX.ui();o.remove();roomsMenu(W)}});
   const box=o.querySelector(".rooms");let h=-1;
-  ROOMS.forEach((r,i)=>{if(worldOf(i)!==W)return;const ok=roomUnlocked(i);if(r.h!==h){h=r.h;const d=document.createElement("div");d.className="h";d.textContent=`${HOUSES[h].year} · ${HOUSES[h].name}`;box.appendChild(d)}
-    const b=document.createElement("button");{const st=+(store("scatoloni-stars-"+i)||0);b.textContent=(ok?"":"🔒 ")+r.name+(st?"  "+starStr(st):"")+(i===ri?"  ← qui":"")};b.disabled=!ok;b.onclick=()=>{o.remove();loadRoom(i)};box.appendChild(b)});
+  ROOMS.forEach((r,i)=>{if(worldOf(i)!==W)return;const ok=roomUnlocked(i)&&ownsWorld(W);if(r.h!==h){h=r.h;const d=document.createElement("div");d.className="h";d.textContent=`${HOUSES[h].year} · ${HOUSES[h].name}`;box.appendChild(d)}
+    const b=document.createElement("button");{const st=+(store("scatoloni-stars-"+i)||0);b.textContent=(ok?"":"🔒 ")+r.name+(st?"  "+starStr(st):"")+(i===ri?L("  ← qui","  ← here"):"")};b.disabled=!ok&&ownsWorld(W);if(!ownsWorld(W))b.textContent="🔒 "+r.name+"  · "+priceOf("world_"+W);b.onclick=()=>{o.remove();if(!ownsWorld(W)){shopMenu(W,()=>roomsMenu(W));return}loadRoom(i)};box.appendChild(b)});
 }
 function settingsMenu(after){
   const seg=(k,opts)=>`<div class="seg" data-k="${k}">${opts.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</div>`;
-  const o=overlay(`<h2>Impostazioni</h2><div class="set">
-    <div class="row"><div class="lab">🎵 Musica di sottofondo</div>${seg("music",[[1,"Accesa"],[0,"Spenta"]])}
-      <label class="note">Volume musica <input type="range" min="0" max="1" step="0.05" id="volR"></label></div>
-    <div class="row"><div class="lab">🔔 Effetti sonori</div>${seg("sfx",[[1,"Accesi"],[0,"Spenti"]])}</div>
-    <div class="row"><div class="lab">⏱ Tempo per ogni stanza</div>${seg("time",[[0,"Nessun limite"],[1,"1 min"],[2,"2 min"],[3,"3 min"],[5,"5 min"],[10,"10 min"]])}</div>
-    <div class="row"><div class="lab">❌ Errori massimi per stanza</div>${seg("errs",[[0,"Nessun limite"],[1,"1"],[3,"3"],[5,"5"],[10,"10"]])}
-      <div class="note">Con un limite di errori, un oggetto messo in un posto senza senso viene respinto subito e conta come errore.</div></div>
-    <div class="note">Tempo ed errori valgono dalla prossima stanza, oppure subito se ricominci la stanza con ↺.</div>
-  </div>`,[["Fatto","primary",()=>{after&&after()}]]);
-  const refresh=()=>o.querySelectorAll(".seg").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",String(+SET[k])===b.dataset.v))});
-  o.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+  const o=overlay(`<h2>${L("Impostazioni","Settings")}</h2><div class="set">
+    <div class="row"><div class="lab">🌐 ${L("Lingua","Language")}</div><div class="seg" data-lang><button data-l="it">Italiano</button><button data-l="en">English</button></div></div>
+    <div class="row"><div class="lab">🎵 ${L("Musica di sottofondo","Background music")}</div>${seg("music",[[1,L("Accesa","On")],[0,L("Spenta","Off")]])}
+      <label class="note">${L("Volume musica","Music volume")} <input type="range" min="0" max="1" step="0.05" id="volR"></label></div>
+    <div class="row"><div class="lab">🔔 ${L("Effetti sonori","Sound effects")}</div>${seg("sfx",[[1,L("Accesi","On")],[0,L("Spenti","Off")]])}</div>
+    <div class="row"><div class="lab">⏱ ${L("Tempo per ogni stanza","Time per room")}</div>${seg("time",[[0,L("Nessun limite","No limit")],[1,"1 min"],[2,"2 min"],[3,"3 min"],[5,"5 min"],[10,"10 min"]])}</div>
+    <div class="row"><div class="lab">❌ ${L("Errori massimi per stanza","Max mistakes per room")}</div>${seg("errs",[[0,L("Nessun limite","No limit")],[1,"1"],[3,"3"],[5,"5"],[10,"10"]])}
+      <div class="note">${L("Con un limite di errori, un oggetto messo in un posto senza senso viene respinto subito e conta come errore.","With a mistake limit, an object put somewhere that makes no sense is rejected right away and counts as a mistake.")}</div></div>
+    <div class="note">${L("Tempo ed errori valgono dalla prossima stanza, oppure subito se ricominci la stanza con ↺.","Time and mistake settings apply from the next room, or right away if you restart the room with ↺.")}</div>
+  </div>`,[[L("Fatto","Done"),"primary",()=>{after&&after()}]]);
+  const refresh=()=>o.querySelectorAll(".seg[data-k]").forEach(sg=>{const k=sg.dataset.k;sg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",String(+SET[k])===b.dataset.v))});
+  o.querySelectorAll("[data-lang] button").forEach(b=>{b.classList.toggle("on",b.dataset.l===LANG);b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l)}});
+  o.querySelectorAll(".seg[data-k] button").forEach(b=>b.onclick=()=>{
     const k=b.parentNode.dataset.k;SET[k]=(k==="music"||k==="sfx")?b.dataset.v==="1":+b.dataset.v;saveSet();refresh();
     if(k==="music"){initAudio();SET.music?musicOn():musicOff();updMusicBtn()}
     if(k==="sfx"&&A.ctx)A.sfx.gain.value=SET.sfx?.8:0;
@@ -3536,7 +4820,7 @@ function settingsMenu(after){
   refresh();
 }
 function tapItem(it){
-  if(it.part){SFX.tick();showToast(`${it.n}: è un pezzo, trascinalo su quello giusto per ricomporlo`);return}
+  if(it.part){SFX.tick();showToast(L(`${it.n}: è un pezzo, trascinalo su quello giusto per ricomporlo`,`${it.n}: it's a piece, drag it onto the matching one to put it together`));return}
   const pz=(R.puzzles||[]).find(p=>p.item===it.key&&!p.solved);
   if(pz){if(it.state==="slot")openPuzzle(pz);else showToast(pz.needPlace);return}
   const cl=R.clues&&R.clues[it.key];
@@ -3547,21 +4831,23 @@ function doHint(){
   if(finished)return;
   const vis=k=>items.find(i=>i.key===k&&(i.state==="loose"||i.state==="slot")&&!isHidden(i)&&i.rect);
   for(const r of(R.recipes||[])){if(r.done)continue;const A=vis(r.a),B=vis(r.b);
-    if(A&&B){hint={it:A,it2:B,t0:now};showToast(`🔧 ${A.n} + ${B.n} stanno bene insieme`);dirty=true;return}
+    if(A&&B){hint={it:A,it2:B,t0:now};showToast(L(`🔧 ${A.n} + ${B.n} stanno bene insieme`,`🔧 ${A.n} + ${B.n} go well together`));dirty=true;return}
     const hidden=[r.a,r.b].map(k=>items.find(i=>i.key===k)).find(i=>i&&i.slot&&i.slot.owner&&i.slot.owner.p<.85);
-    if(hidden&&(A||B)){hint={op:hidden.slot.owner,t0:now};showToast(`🔧 Un pezzo è nascosto: prova ad aprire ${hidden.slot.owner.label}`);dirty=true;return}}
+    if(hidden&&(A||B)){hint={op:hidden.slot.owner,t0:now};showToast(L(`🔧 Un pezzo è nascosto: prova ad aprire ${hidden.slot.owner.label}`,`🔧 A piece is hidden: try opening ${tr(hidden.slot.owner.label)}`));dirty=true;return}}
   const pzl=(R.puzzles||[]).find(p=>!p.solved);
-  if(pzl&&items.every(i=>i.state==="slot"&&allowed(i,i.slot))){showToast("🧩 "+pzl.hint);return}
+  if(pzl&&items.every(i=>i.state==="slot"&&allowed(i,i.slot))){PZHINT=1;showToast("🧩 "+pzl.hint);return}
   const it=items.find(i=>i.bad)||items.find(i=>i.state==="loose")||items.find(i=>i.state==="slot"&&!allowed(i,i.slot));
-  if(!it){const c=cartons.find(c=>c.queue.length&&!c.vanish);if(c){hint={carton:c,t0:now};showToast("Apri uno scatolone")}else if(R.improve){const miss=harmony().list.find(r=>!r.ok);showToast(miss?`Per un'altra stella: «${miss.t}» · oppure Avanti ▶`:"Tutto perfetto! Premi Avanti ▶")}else showToast("Sembra tutto a posto!");dirty=true;return}
+  if(!it){const c=cartons.find(c=>c.queue.length&&!c.vanish);if(c){hint={carton:c,t0:now};showToast(L("Apri uno scatolone","Open a box"))}else if(R.improve){const miss=harmony().list.find(r=>!r.ok);showToast(miss?L(`Per un'altra stella: «${miss.t}» · oppure Avanti ▶`,`For another star: «${miss.t}» · or Next ▶`):L("Tutto perfetto! Premi Avanti ▶","Everything's perfect! Press Next ▶"))}else showToast(L("Sembra tutto a posto!","Looks like everything's in place!"));dirty=true;return}
   const free=R.slots.filter(s=>!s.item&&allowed(it,s));
   const open=free.find(s=>slotOn(s))||sensiblePlace(it);
-  if(open){hint={it,slot:open,t0:now};showToast(`${it.n}: ecco un posto adatto`)}
-  else if(free.length){const op=free[0].owner;hint={it,op,t0:now};showToast(`${it.n}: prova ad aprire ${op.label}`)}
-  else{hint={it,slot:null,t0:now};showToast(`${it.n}: fai spazio spostando qualcosa`)}
+  if(open){hint={it,slot:open,t0:now};showToast(L(`${it.n}: ecco un posto adatto`,`${it.n}: here's a good spot`))}
+  else if(free.length){const op=free[0].owner;hint={it,op,t0:now};showToast(L(`${it.n}: prova ad aprire ${op.label}`,`${it.n}: try opening ${tr(op.label)}`))}
+  else{hint={it,slot:null,t0:now};showToast(L(`${it.n}: fai spazio spostando qualcosa`,`${it.n}: make room by moving something`))}
   dirty=true;
 }
-document.getElementById("hintB").onclick=doHint;
+let PZHINT=0;
+document.getElementById("hintB").onclick=()=>{if(!hintGate())return;const h0=hint;PZHINT=0;doHint();if((hint&&hint!==h0)||PZHINT)hintSpend()};
+document.getElementById("shopB").onclick=()=>{SFX.ui();shopMenu()};
 document.getElementById("roomsB").onclick=roomsMenu;
 document.getElementById("lookB").onclick=()=>lookMenu();
 document.getElementById("setB").onclick=()=>settingsMenu();
@@ -3581,10 +4867,28 @@ fsB.onclick=()=>{
     try{const p=req.call(de,{navigationUI:"hide"});if(p&&p.then)p.then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>iosFsHelp())}catch(e){iosFsHelp()}
   }else iosFsHelp();
 };
+const BOXSVG=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#4a2c5e" stroke-width="4" stroke-linejoin="round">
+<path d="M50 38 L86 56 L86 82 L50 98 L14 82 L14 56 Z" fill="#e8a765"/><path d="M50 38 L86 56 L50 74 L14 56 Z" fill="#7d4f33"/><path d="M50 74 L86 56 L86 82 L50 98 Z" fill="#c98448"/><path d="M50 74 L14 56 L14 82 L50 98 Z" fill="#dc9655"/>
+<path d="M14 56 L50 38 L36 26 L2 44 Z" fill="#f3bb7d"/><path d="M86 56 L50 38 L64 26 L98 44 Z" fill="#f0b273"/></g>
+<path d="M29 66 L44 73" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+<g fill="#ffd166" stroke="#4a2c5e" stroke-width="2.5" stroke-linejoin="round"><path d="M50 6 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z"/></g>
+<circle cx="24" cy="22" r="3.5" fill="#ff8fab"/><circle cx="80" cy="18" r="3" fill="#4cc9f0"/></svg>`;
+function titleScreen(){
+  const cols=["#ff8fab","#ffc75f","#7bdff2","#b8e986","#c77dff","#ff9671","#ffd6a5","#8ecae6"];
+  const logo=`<div class="logo">${BOXSVG}<h1>${[...GAME].map((ch,i)=>`<span style="color:${cols[i%cols.length]};animation-delay:${.05+i*.07}s,${1+i*.15}s">${ch}</span>`).join("")}</h1></div>`;
+  const o=overlay(`${logo}<div class="tag">${L("Apri gli scatoloni, crea la tua casa.","Unpack the boxes, make it home.")}</div><div class="wl">🏠 🏥 👻 🚀 🏰 🧁 · ${L("Sei mondi da sistemare","Six worlds to tidy up")}</div>`,
+    [[L("▶ Gioca","▶ Play"),"primary",()=>{MODE="story";store("scatoloni-mode",MODE);worldMenu()}]].concat(saved>0&&ROOMS[saved]?[[L(`Continua: ${ROOMS[saved].name}`,`Continue: ${ROOMS[saved].name}`),"",()=>{MODE="story";store("scatoloni-mode",MODE);if(!ownsWorld(worldOf(saved)))return worldMenu();loadRoom(saved)}]]:[])
+    .concat([[L("🎨 Modalità creativa","🎨 Creative mode"),"",()=>{MODE="creative";store("scatoloni-mode",MODE);worldMenu()}]]));
+  o.classList.add("title");
+  const lc=document.createElement("button");lc.className="langchip";lc.textContent=LANG==="en"?"🌐 Italiano":"🌐 English";lc.onclick=e=>{e.stopPropagation();setLang(LANG==="en"?"it":"en")};o.appendChild(lc);
+  for(let k=0;k<9;k++){const d=document.createElement("div");d.className="fbox";d.innerHTML=BOXSVG;d.style.left=(4+k*11+Math.random()*4)+"%";d.style.animationDuration=(14+Math.random()*10)+"s";d.style.animationDelay=(-Math.random()*20)+"s";d.style.width=d.style.height=(30+Math.random()*30)+"px";o.insertBefore(d,o.firstChild)}
+}
 function iosFsHelp(){
-  overlay(`<div class="big">📲</div><h2>Gioca a tutto schermo</h2><p>Su iPhone Safari non permette il tutto schermo dentro il browser.<br>Per vedere solo il gioco:</p>
-    <p style="text-align:left">1. Tocca <b>Condividi</b> (il quadrato con la freccia)<br>2. Scegli <b>Aggiungi alla schermata Home</b><br>3. Lascia attivo <b>Apri come app web</b> e tocca <b>Aggiungi</b><br>4. Apri Scatoloni <b>dall'icona</b> sulla Home</p>
-    <p class="how">Se l'avevi già aggiunto e vedi ancora la barra, cancella l'icona e aggiungila di nuovo.</p>`,[["Ho capito","primary",()=>{}]]);
+  overlay(LANG==="en"?`<div class="big">📲</div><h2>Play full screen</h2><p>On iPhone, Safari doesn't allow full screen inside the browser.<br>To see just the game:</p>
+    <p style="text-align:left">1. Tap <b>Share</b> (the square with the arrow)<br>2. Choose <b>Add to Home Screen</b><br>3. Keep <b>Open as Web App</b> on and tap <b>Add</b><br>4. Open ${GAME} <b>from the icon</b> on your Home Screen</p>
+    <p class="how">If you had already added it and still see the bar, delete the icon and add it again.</p>`:`<div class="big">📲</div><h2>Gioca a tutto schermo</h2><p>Su iPhone Safari non permette il tutto schermo dentro il browser.<br>Per vedere solo il gioco:</p>
+    <p style="text-align:left">1. Tocca <b>Condividi</b> (il quadrato con la freccia)<br>2. Scegli <b>Aggiungi alla schermata Home</b><br>3. Lascia attivo <b>Apri come app web</b> e tocca <b>Aggiungi</b><br>4. Apri ${GAME} <b>dall'icona</b> sulla Home</p>
+    <p class="how">Se l'avevi già aggiunto e vedi ancora la barra, cancella l'icona e aggiungila di nuovo.</p>`,[[L("Ho capito","Got it"),"primary",()=>{}]]);
 }
 document.addEventListener("fullscreenchange",()=>setTimeout(fit,120));document.addEventListener("webkitfullscreenchange",()=>setTimeout(fit,120));
 
@@ -3594,6 +4898,7 @@ function fit(){
   if(room){const z=cam.z,x=cam.x,y=cam.y;computeBase();cam.z=z;cam.x=x;cam.y=y;clampCam()}
   dirty=true;
 }
+i18nData();i18nDOM();storeInit();
 addEventListener("resize",fit);
 addEventListener("orientationchange",()=>setTimeout(fit,300));
 document.addEventListener("gesturestart",e=>e.preventDefault());
@@ -3601,9 +4906,7 @@ fit();
 const saved=parseInt(store("scatoloni3-cur")||"0",10)||0;
 loadRoom(0,false);
 document.getElementById("toast").style.opacity=0;
-overlay(`<div class="big">📦</div><h2>Scatoloni</h2><p>Apri gli scatoloni e sistema le cose come piace a te.<br>Sei mondi: 🏠 Casa · 🏥 Ospedale · 👻 Villa · 🚀 Astronave · 🏰 Castello · 🧁 Pasticceria</p><p class="how">Trascina gli oggetti dove vuoi · doppio tocco su un oggetto per girarlo · tocca frigo, armadi, cassetti e coperte per aprirli · due dita per ingrandire</p>`,
-  [["Scegli un mondo","primary",()=>{MODE="story";store("scatoloni-mode",MODE);worldMenu()}]].concat(saved>0&&ROOMS[saved]?[[`Continua: ${ROOMS[saved].name}`,"",()=>{MODE="story";store("scatoloni-mode",MODE);loadRoom(saved)}]]:[])
-   .concat([["🎨 Modalità creativa","",()=>{MODE="creative";store("scatoloni-mode",MODE);worldMenu()}]]));
+titleScreen();
 requestAnimationFrame(frame);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
